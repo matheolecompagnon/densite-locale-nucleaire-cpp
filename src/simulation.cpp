@@ -5,8 +5,8 @@
 #include <cstdint> // Pour uint64_t
 #include <vector>
 
-#define BZ 1.935801664793151
-#define BR 2.829683956491218
+#define BR 1.935801664793151
+#define BZ 2.829683956491218
 #define N 14
 #define Q 1.3
 #define RHO_FILE "data/rho.arma"
@@ -51,7 +51,7 @@ arma::mat rho_naif(const arma::vec rVals, const arma::vec zVals, int nbR, int nb
         return arma::zeros(nbR, nbZ);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     int a = 0,b = 0;
     BENCH_START(bench_naif);
@@ -100,7 +100,7 @@ arma::mat rho_naif(const arma::vec rVals, const arma::vec zVals, int nbR, int nb
 
     BENCH_END(bench_naif);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 /**
@@ -139,7 +139,7 @@ arma::mat rho_kronecker(const arma::vec rVals, const arma::vec zVals, int nbR, i
         return arma::zeros(nbR, nbZ);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
     int a,b, offset;
     offset = 0;
 
@@ -152,7 +152,7 @@ arma::mat rho_kronecker(const arma::vec rVals, const arma::vec zVals, int nbR, i
         if(0 < m) n_primMax = basis.nMax(m-1);
         for (int n_prim = 0; n_prim < n_primMax; ++n_prim) {
                 // On somme les n_zMax pour chaque n (et non une multiplication)
-                offset += basis.n_zMax(m, n_prim); 
+                offset += basis.n_zMax(m-1, n_prim); // bloc précédent : m-1
         }
         
 
@@ -195,7 +195,7 @@ arma::mat rho_kronecker(const arma::vec rVals, const arma::vec zVals, int nbR, i
 
     BENCH_END(bench_kronecker);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 
@@ -237,7 +237,7 @@ arma::mat rho_factorized(const arma::vec rVals, const arma::vec zVals, int nbR, 
         return arma::zeros(nbR, nbZ);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
     int a,b, offset;
     BENCH_START(bench_factorized);
 
@@ -294,7 +294,7 @@ arma::mat rho_factorized(const arma::vec rVals, const arma::vec zVals, int nbR, 
 
     BENCH_END(bench_factorized);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 
@@ -353,7 +353,7 @@ arma::mat rho_linearized(const arma::vec rVals, const arma::vec zVals, int nbR, 
         return arma::zeros(nbR, nbZ);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     // 2. Les deux boucles i et j
 
@@ -389,7 +389,7 @@ arma::mat rho_linearized(const arma::vec rVals, const arma::vec zVals, int nbR, 
 
     BENCH_END(bench_linearized);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 
@@ -440,7 +440,7 @@ arma::mat rho_linearized_again(const arma::vec rVals, const arma::vec zVals, int
         return arma::zeros(nbR, nbZ);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     // 2. Boucle linéarisée avec uint64_t et déclaration propre de i et j
     uint64_t totalIterations = (uint64_t)totalStates * (uint64_t)totalStates;
@@ -475,7 +475,7 @@ arma::mat rho_linearized_again(const arma::vec rVals, const arma::vec zVals, int
 
     BENCH_END(bench_linearized_again);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 
@@ -530,7 +530,7 @@ arma::mat rho_optimized_m(const arma::vec rVals, const arma::vec zVals, int nbR,
         indices_par_m[mp].push_back(j);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     // 3. Boucle principale sur i
 
@@ -562,7 +562,7 @@ arma::mat rho_optimized_m(const arma::vec rVals, const arma::vec zVals, int nbR,
     
     BENCH_END(bench_optimized_m);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 /**
@@ -612,7 +612,7 @@ arma::mat rho_symmetric(const arma::vec rVals, const arma::vec zVals, int nbR, i
         indices_par_m[states[idx].m].push_back(idx);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     BENCH_START(bench_symmetric);
 
@@ -649,7 +649,7 @@ arma::mat rho_symmetric(const arma::vec rVals, const arma::vec zVals, int nbR, i
 
     BENCH_END(bench_symmetric);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 /**
@@ -696,7 +696,7 @@ arma::mat rho_symmetric_optimized(const arma::vec rVals, const arma::vec zVals, 
         indices_par_m[states[idx].m].push_back(idx);
     }
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
     
     // Variable temporaire pour éviter de réallouer des matrices de taille nbR x nbZ à chaque tour
     arma::mat term; 
@@ -735,7 +735,7 @@ arma::mat rho_symmetric_optimized(const arma::vec rVals, const arma::vec zVals, 
 
     BENCH_END(bench_symmetric_optimized);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 
@@ -792,7 +792,7 @@ arma::mat rho_memory_max(const arma::vec rVals, const arma::vec zVals, int nbR, 
     }
 
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     BENCH_START(bench_memory_max);
 
@@ -821,7 +821,7 @@ arma::mat rho_memory_max(const arma::vec rVals, const arma::vec zVals, int nbR, 
 
     BENCH_END(bench_memory_max);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 /**
@@ -898,7 +898,7 @@ arma::mat rho_fabulous(const arma::vec rVals, const arma::vec zVals, int nbR, in
     // Allouer une seule fois le buffer géant en dehors de la boucle
     arma::mat F_global(nbR * nbZ, max_K_m);
 
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     for (int m = 0; m < basis.mMax; m++) {
         const auto& indices = indices_par_m[m];
@@ -924,12 +924,12 @@ arma::mat rho_fabulous(const arma::vec rVals, const arma::vec zVals, int nbR, in
         arma::vec diag_R_m = arma::sum(A % F_m, 1);
 
         // 4. Redimensionner le vecteur diagonale en grille 2D et accumuler
-        result += arma::reshape(diag_R_m, nbR, nbZ);
+        result += arma::reshape(diag_R_m, nbZ, nbR);
     }
    
     BENCH_END(bench_fabulous);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
 
 /**
@@ -1029,7 +1029,7 @@ arma::mat rho_ultimate(const arma::vec rVals, const arma::vec zVals, int nbR, in
     // =========================================================================
     
     arma::mat F_global(nbR * nbZ, max_K_m);
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(nbZ, nbR); // même orientation que basisFunc : nbZ x nbR
 
     for (int m = 0; m < basis.mMax; ++m) {
         const auto& indices = indices_par_m[m];
@@ -1063,18 +1063,18 @@ arma::mat rho_ultimate(const arma::vec rVals, const arma::vec zVals, int nbR, in
             
             // La diagonale de B * B^T correspond à la somme des carrés des lignes de B
             arma::vec diag_R_m = arma::sum(arma::square(B), 1);
-            result += arma::reshape(diag_R_m, nbR, nbZ);
+            result += arma::reshape(diag_R_m, nbZ, nbR);
         } 
         else {
             // Fallback de secours : si rho_m n'est pas strictement définie positive 
             // (ex: présence de zéros parfaits), Cholesky plante. On repasse sur le GEMM classique.
             arma::mat A = F_m * rho_m;
             arma::vec diag_R_m = arma::sum(A % F_m, 1);
-            result += arma::reshape(diag_R_m, nbR, nbZ);
+            result += arma::reshape(diag_R_m, nbZ, nbR);
         }
     }
 
     BENCH_END(bench_ultimate);
 
-    return result;
+    return result.t(); // nbR x nbZ : lignes = points en r, colonnes = points en z
 }
