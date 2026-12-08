@@ -138,7 +138,7 @@ arma::mat Basis::basisFunc(int m , int n , int n_z , arma::vec z, arma::vec r) {
     arma::vec r_part = rPart(r, m, n);
     arma::vec z_part = zPart(z, n_z);
 
-    // Produit tensoriel pour obtenir la matrice finale
-    return z_part * r_part.t(); 
+    // Produit tensoriel : lignes = r, colonnes = z (forme nbR x nbZ).
+    return r_part * z_part.t(); 
 }
 
