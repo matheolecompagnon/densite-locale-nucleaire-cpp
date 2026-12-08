@@ -1,8 +1,8 @@
 /**
  * @file wrapper.cpp
- * @brief Module Python « simulation_cpp » : expose les fonctions de calcul de densité C++ à Python.
+ * @brief Module Python simulation_cpp : expose les fonctions de calcul de densité C++ à Python.
  * 
- * Ce fichier implémente l'interface de liaison entre les scripts Python et le cœur de 
+ * Ce fichier implémente l'interface de liaison entre les scripts Python et le coeur de 
  * calcul C++ en utilisant l'API C de Python et les objets de la bibliothèque Armadillo et NumPy.
  */
 
@@ -65,8 +65,11 @@ PyObject* armamat_to_pyarray(const arma::mat& mat) {
         return nullptr;
     }
 
+    // Armadillo range par colonnes, NumPy (C) par lignes : on copie la transposée
+    // pour que py_array[i, j] == mat(i, j).
+    const arma::mat mat_t = mat.t();
     double* dest_data = (double*)PyArray_DATA((PyArrayObject*)py_array);
-    std::memcpy(dest_data, mat.memptr(), mat.n_elem * sizeof(double));
+    std::memcpy(dest_data, mat_t.memptr(), mat_t.n_elem * sizeof(double));
 
     return py_array;
 }
