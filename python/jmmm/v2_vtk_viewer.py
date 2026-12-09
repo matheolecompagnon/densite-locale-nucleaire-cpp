@@ -166,6 +166,20 @@ def show_density_3d(rho3d: np.ndarray, origin: tuple[float, float, float],
     renderer.GetActiveCamera().Azimuth(35)
     renderer.GetActiveCamera().Elevation(20)
     renderer.ResetCameraClippingRange()
+
+    # Graduations chiffrées sur les arêtes du pavé (ordre de grandeur x, y, z).
+    cube_axes = vtk.vtkCubeAxesActor()
+    cube_axes.SetBounds(image.GetBounds())
+    cube_axes.SetCamera(renderer.GetActiveCamera())
+    cube_axes.SetXTitle("x (fm)")
+    cube_axes.SetYTitle("y (fm)")
+    cube_axes.SetZTitle("z (fm)")
+    cube_axes.SetFlyModeToOuterEdges()
+    for i in range(3):
+        cube_axes.GetLabelTextProperty(i).SetColor(1, 1, 1)
+        cube_axes.GetLabelTextProperty(i).SetFontSize(10)
+    renderer.AddActor(cube_axes)
+
     axes_renderer.SetActiveCamera(renderer.GetActiveCamera())
 
     window = vtk.vtkRenderWindow()
