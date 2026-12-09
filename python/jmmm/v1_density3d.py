@@ -1,6 +1,6 @@
 """!
 @file v1_density3d.py
-@author à compléter (responsable de la tâche V1)
+@author Matthieu Helluy
 @brief Densité locale 3D sur la grille cartésienne imposée par le sujet.
 @details Grille 32 x 32 x 64 : x, y dans [-10, 10] fm, z dans [-20, 20] fm.
          Par symétrie cylindrique, rho(x, y, z) = rho(sqrt(x^2 + y^2), z).
@@ -27,4 +27,13 @@ def compute_density_3d(nx: int = 32, ny: int = 32, nz: int = 64,
     @details mettre à plat r = sqrt(x^2 + y^2) sur la grille (x, y), appeler
              nucleus.rho(r, zs) une seule fois, puis remettre en forme (nx, ny, nz)
     """
-    raise NotImplementedError("V1 : compute_density_3d")
+    x = np.linspace(-xmax, xmax, nx)
+    y = np.linspace(-ymax, ymax, ny)
+    z = np.linspace(-zmax, zmax, nz)
+
+    # r = sqrt(x^2 + y^2) pour chaque point (x, y)
+    xx, yy = np.meshgrid(x, y, indexing="ij")
+    r = np.sqrt(xx * xx + yy * yy).ravel()
+
+    rho2d = np.asarray(nucleus.rho(r, z), dtype=np.float64)
+    return rho2d.reshape(nx, ny, nz)
