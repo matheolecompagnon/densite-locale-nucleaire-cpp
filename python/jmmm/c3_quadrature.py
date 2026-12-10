@@ -28,11 +28,26 @@ def quadrature_1d(g: Function1D, xs: np.ndarray, ws: np.ndarray) -> float:
              algorithme dédié, ou récupérés de numpy.polynomial) ; appelle
              weighted_sum_1d(g(xs), ws)
     """
-    raise NotImplementedError("C3 : quadrature_1d")
+    xs_arr = np.asarray(xs, dtype=float)
+    ws_arr = np.asarray(ws, dtype=float)
+
+    if xs_arr.ndim != 1 or ws_arr.ndim != 1 or len(xs_arr) == 0 or len(xs_arr) != len(ws_arr):
+        raise ValueError(
+            "xs et ws doivent être des vecteurs 1D non vides de même longueur."
+        )
+
+    # Évalue g en bloc sur les noeuds xs puis calcule sum_i ws[i] * g(xs[i])
+    vals = np.asarray(g(xs_arr), dtype=float)
+    return weighted_sum_1d(vals, ws_arr)
 
 
-def quadrature_2d(g: Function2D, xs: np.ndarray, ws: np.ndarray,
-                  ys: np.ndarray, wys: np.ndarray) -> float:
+def quadrature_2d(
+    g: Function2D,
+    xs: np.ndarray,
+    ws: np.ndarray,
+    ys: np.ndarray,
+    wys: np.ndarray,
+) -> float:
     """!
     @brief Quadrature produit (produit tensoriel des deux quadratures 1D) :
            integral integral omega_x(x) omega_y(y) g(x, y) ~ sum_(i,j) ws[i] wys[j] g(x_i, y_j)
@@ -48,4 +63,20 @@ def quadrature_2d(g: Function2D, xs: np.ndarray, ws: np.ndarray,
           en x et <= 2 n_y - 1 en y (n_x = len(xs), etc.)
     @details appelle weighted_sum_2d(g(xs, ys), ws, wys)
     """
-    raise NotImplementedError("C3 : quadrature_2d")
+    xs_arr = np.asarray(xs, dtype=float)
+    ws_arr = np.asarray(ws, dtype=float)
+    ys_arr = np.asarray(ys, dtype=float)
+    wys_arr = np.asarray(wys, dtype=float)
+
+    if xs_arr.ndim != 1 or ws_arr.ndim != 1 or len(xs_arr) == 0 or len(xs_arr) != len(ws_arr):
+        raise ValueError(
+            "xs et ws doivent être des vecteurs 1D non vides de même longueur."
+        )
+    if ys_arr.ndim != 1 or wys_arr.ndim != 1 or len(ys_arr) == 0 or len(ys_arr) != len(wys_arr):
+        raise ValueError(
+            "ys et wys doivent être des vecteurs 1D non vides de même longueur."
+        )
+
+    # g(xs, ys) renvoie directement la matrice de forme (len(xs), len(ys))
+    V = np.asarray(g(xs_arr, ys_arr), dtype=float)
+    return weighted_sum_2d(V, ws_arr, wys_arr)
