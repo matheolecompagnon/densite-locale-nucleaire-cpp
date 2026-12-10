@@ -25,7 +25,7 @@ from .aliases import Function1D, Function2D
 
 # ---------------------------------------------------------------- 2D
 
-def integrate_left_rectangle_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> float:
+def integrate_left_rectangle_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     """!
     @brief Intégrale double par la méthode des rectangles à gauche
     @param f évaluateur de grille
@@ -36,10 +36,36 @@ def integrate_left_rectangle_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -
     @details évalue f sur les points (x_i, y_j) avec i < n_x et j < n_y
              (le dernier point de chaque axe a un poids nul)
     """
-    raise NotImplementedError("C2 : integrate_left_rectangle_2d")
+    xs_arr = np.asarray(xs, dtype=float)
+    ys_arr = np.asarray(ys, dtype=float)
+
+    # Nombre de points et nombre d'intervalles sur chaque axe
+    nb_x = len(xs_arr)
+    nb_y = len(ys_arr)
+    n_x = nb_x - 1
+    n_y = nb_y - 1
+
+    if n_x <= 0 or n_y <= 0:
+        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+
+    # Pas réguliers de la subdivision
+    dx = xs_arr[1] - xs_arr[0]
+    dy = ys_arr[1] - ys_arr[0]
+
+    # Grille 2D : R[i, j] = xs_arr[i], Z[i, j] = ys_arr[j]
+    R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
+
+    # Valeurs aux noeuds V[i, j] de forme (nb_x, nb_y)
+    V = np.asarray(f(R, Z), dtype=float)
+
+    # Poids : dx pour i < n_x et 0.0 pour le dernier point (i == n_x) ; idem pour y
+    wx = np.array([dx if i < n_x else 0.0 for i in range(nb_x)], dtype=float)
+    wy = np.array([dy if j < n_y else 0.0 for j in range(nb_y)], dtype=float)
+
+    return weighted_sum_2d(V, wx, wy)
 
 
-def integrate_midpoint_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> float:
+def integrate_midpoint_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     """!
     @brief Intégrale double par la méthode des rectangles au point milieu
     @param f évaluateur de grille
@@ -50,10 +76,38 @@ def integrate_midpoint_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> floa
     @details évalue f aux milieux des pavés (grille n_x * n_y de milieux,
              tous de poids Delta_x . Delta_y)
     """
-    raise NotImplementedError("C2 : integrate_midpoint_2d")
+    xs_arr = np.asarray(xs, dtype=float)
+    ys_arr = np.asarray(ys, dtype=float)
+
+    # Nombre d'intervalles sur chaque axe
+    n_x = len(xs_arr) - 1
+    n_y = len(ys_arr) - 1
+
+    if n_x <= 0 or n_y <= 0:
+        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+
+    # Pas réguliers sur x et y
+    dx = xs_arr[1] - xs_arr[0]
+    dy = ys_arr[1] - ys_arr[0]
+
+    # Coordonnées des milieux de chaque intervalle (de longueurs n_x et n_y)
+    mid_x = 0.5 * (xs_arr[:-1] + xs_arr[1:])
+    mid_y = 0.5 * (ys_arr[:-1] + ys_arr[1:])
+
+    # Grille 2D des milieux de forme (n_x, n_y)
+    R_mid, Z_mid = np.meshgrid(mid_x, mid_y, indexing="ij")
+
+    # Valeurs de f aux milieux des pavés
+    V = np.asarray(f(R_mid, Z_mid), dtype=float)
+
+    # Poids 1D égaux aux pas dx et dy sur chacun des n_x et n_y milieux
+    wx = np.full(n_x, dx, dtype=float)
+    wy = np.full(n_y, dy, dtype=float)
+
+    return weighted_sum_2d(V, wx, wy)
 
 
-def integrate_trapezoid_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> float:
+def integrate_trapezoid_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     """!
     @brief Intégrale double par la méthode des trapèzes
     @param f évaluateur de grille
@@ -63,10 +117,38 @@ def integrate_trapezoid_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> flo
     @post erreur en O(Delta_x^2 + Delta_y^2)
     @details poids c_i c'_j (coins 1/4, bords 1/2, intérieur 1)
     """
-    raise NotImplementedError("C2 : integrate_trapezoid_2d")
+    xs_arr = np.asarray(xs, dtype=float)
+    ys_arr = np.asarray(ys, dtype=float)
+
+    nb_x = len(xs_arr)
+    nb_y = len(ys_arr)
+    n_x = nb_x - 1
+    n_y = nb_y - 1
+
+    if n_x <= 0 or n_y <= 0:
+        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+
+    dx = xs_arr[1] - xs_arr[0]
+    dy = ys_arr[1] - ys_arr[0]
+
+    # Grille 2D : R[i, j] = xs_arr[i], Z[i, j] = ys_arr[j]
+    R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
+    V = np.asarray(f(R, Z), dtype=float)
+
+    # Poids 1D incluant le pas : 0.5 * delta aux bords, 1.0 * delta à l'intérieur
+    wx = np.array(
+        [dx * (0.5 if i == 0 or i == nb_x - 1 else 1.0) for i in range(nb_x)],
+        dtype=float,
+    )
+    wy = np.array(
+        [dy * (0.5 if j == 0 or j == nb_y - 1 else 1.0) for j in range(nb_y)],
+        dtype=float,
+    )
+
+    return weighted_sum_2d(V, wx, wy)
 
 
-def integrate_simpson_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> float:
+def integrate_simpson_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     """!
     @brief Intégrale double par la méthode de Simpson
     @param f évaluateur de grille
@@ -77,14 +159,51 @@ def integrate_simpson_2d(f: Function2D, xs: np.ndarray, ys: np.ndarray) -> float
     @post erreur en O(Delta_x^4 + Delta_y^4) si f est C^4
     @details poids s_i s'_j (produit des poids 1, 4, 2, ..., 4, 1)
     """
-    raise NotImplementedError("C2 : integrate_simpson_2d")
+    xs_arr = np.asarray(xs, dtype=float)
+    ys_arr = np.asarray(ys, dtype=float)
+
+    nb_x = len(xs_arr)
+    nb_y = len(ys_arr)
+    n_x = nb_x - 1
+    n_y = nb_y - 1
+
+    if n_x <= 0 or n_y <= 0:
+        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+    if n_x % 2 != 0 or n_y % 2 != 0:
+        raise ValueError(
+            "Simpson exige un nombre pair d'intervalles n_x et n_y (len(xs)-1 et len(ys)-1 pairs)."
+        )
+
+    dx = xs_arr[1] - xs_arr[0]
+    dy = ys_arr[1] - ys_arr[0]
+
+    # Grille 2D : R[i, j] = xs_arr[i], Z[i, j] = ys_arr[j]
+    R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
+    V = np.asarray(f(R, Z), dtype=float)
+
+    # Suite 1, 4, 2, 4, ..., 2, 4, 1 multipliée par pas / 3
+    def _poids_simpson_1d(nb_pts: int, pas: float) -> np.ndarray:
+        coeffs = []
+        for k in range(nb_pts):
+            if k == 0 or k == nb_pts - 1:
+                coeffs.append(1.0)
+            elif k % 2 == 1:
+                coeffs.append(4.0)
+            else:
+                coeffs.append(2.0)
+        return (pas / 3.0) * np.array(coeffs, dtype=float)
+
+    wx = _poids_simpson_1d(nb_x, dx)
+    wy = _poids_simpson_1d(nb_y, dy)
+
+    return weighted_sum_2d(V, wx, wy)
 
 
 # ---------------------------------------------------------------- 1D
 # Mêmes conventions, en un axe (xs : n_x intervalles). Servent aux tests
 # unitaires (degré d'exactitude) et à fabriquer les poids des versions 2D.
 
-def integrate_left_rectangle_1d(f: Function1D, xs: np.ndarray) -> float:
+def integrate_left_rectangle_1d(f, xs: np.ndarray) -> float:
     """!
     @brief Intégrale 1D par la méthode des rectangles à gauche
     @param f évaluateur 1D
@@ -92,10 +211,23 @@ def integrate_left_rectangle_1d(f: Function1D, xs: np.ndarray) -> float:
     @return float approximation de l'intégrale
     @post erreur en O(Delta_x) ; exacte pour les polynômes de degré 0
     """
-    raise NotImplementedError("C2 : integrate_left_rectangle_1d")
+    xs_arr = np.asarray(xs, dtype=float)
+    nb_x = len(xs_arr)
+    n_x = nb_x - 1
+
+    if n_x <= 0:
+        raise ValueError("xs doit contenir au moins 2 points.")
+
+    dx = xs_arr[1] - xs_arr[0]
+    v = np.asarray(f(xs_arr), dtype=float)
+
+    # Poids dx pour i < n_x (les n_x premiers points), et 0.0 pour le dernier point
+    w = np.array([dx if i < n_x else 0.0 for i in range(nb_x)], dtype=float)
+
+    return weighted_sum_1d(v, w)
 
 
-def integrate_midpoint_1d(f: Function1D, xs: np.ndarray) -> float:
+def integrate_midpoint_1d(f, xs: np.ndarray) -> float:
     """!
     @brief Intégrale 1D par la méthode des rectangles au point milieu
     @param f évaluateur 1D
@@ -103,10 +235,25 @@ def integrate_midpoint_1d(f: Function1D, xs: np.ndarray) -> float:
     @return float approximation de l'intégrale
     @post erreur en O(Delta_x^2) ; exacte pour les polynômes de degré 1
     """
-    raise NotImplementedError("C2 : integrate_midpoint_1d")
+    xs_arr = np.asarray(xs, dtype=float)
+    n_x = len(xs_arr) - 1
+
+    if n_x <= 0:
+        raise ValueError("xs doit contenir au moins 2 points.")
+
+    dx = xs_arr[1] - xs_arr[0]
+
+    # Coordonnées des n_x milieux d'intervalles
+    mid_x = 0.5 * (xs_arr[:-1] + xs_arr[1:])
+    v = np.asarray(f(mid_x), dtype=float)
+
+    # Chaque milieu a le poids dx
+    w = np.full(n_x, dx, dtype=float)
+
+    return weighted_sum_1d(v, w)
 
 
-def integrate_trapezoid_1d(f: Function1D, xs: np.ndarray) -> float:
+def integrate_trapezoid_1d(f, xs: np.ndarray) -> float:
     """!
     @brief Intégrale 1D par la méthode des trapèzes
     @param f évaluateur 1D
@@ -114,10 +261,26 @@ def integrate_trapezoid_1d(f: Function1D, xs: np.ndarray) -> float:
     @return float approximation de l'intégrale
     @post erreur en O(Delta_x^2) ; exacte pour les polynômes de degré 1
     """
-    raise NotImplementedError("C2 : integrate_trapezoid_1d")
+    xs_arr = np.asarray(xs, dtype=float)
+    nb_x = len(xs_arr)
+    n_x = nb_x - 1
+
+    if n_x <= 0:
+        raise ValueError("xs doit contenir au moins 2 points.")
+
+    dx = xs_arr[1] - xs_arr[0]
+    v = np.asarray(f(xs_arr), dtype=float)
+
+    # 0.5 * dx aux extrémités (0 et nb_x - 1), 1.0 * dx à l'intérieur
+    w = np.array(
+        [dx * (0.5 if i == 0 or i == nb_x - 1 else 1.0) for i in range(nb_x)],
+        dtype=float,
+    )
+
+    return weighted_sum_1d(v, w)
 
 
-def integrate_simpson_1d(f: Function1D, xs: np.ndarray) -> float:
+def integrate_simpson_1d(f, xs: np.ndarray) -> float:
     """!
     @brief Intégrale 1D par la méthode de Simpson
     @param f évaluateur 1D
@@ -126,4 +289,28 @@ def integrate_simpson_1d(f: Function1D, xs: np.ndarray) -> float:
     @pre n_x pair
     @post erreur en O(Delta_x^4) si f est C^4 ; exacte pour les polynômes de degré 3
     """
-    raise NotImplementedError("C2 : integrate_simpson_1d")
+    xs_arr = np.asarray(xs, dtype=float)
+    nb_x = len(xs_arr)
+    n_x = nb_x - 1
+
+    if n_x <= 0:
+        raise ValueError("xs doit contenir au moins 2 points.")
+    if n_x % 2 != 0:
+        raise ValueError("Simpson 1D exige un nombre pair d'intervalles n_x.")
+
+    dx = xs_arr[1] - xs_arr[0]
+    v = np.asarray(f(xs_arr), dtype=float)
+
+    # Poids 1, 4, 2, 4, ..., 2, 4, 1 multipliés par dx / 3
+    coeffs = []
+    for k in range(nb_x):
+        if k == 0 or k == nb_x - 1:
+            coeffs.append(1.0)
+        elif k % 2 == 1:
+            coeffs.append(4.0)
+        else:
+            coeffs.append(2.0)
+
+    w = (dx / 3.0) * np.array(coeffs, dtype=float)
+
+    return weighted_sum_1d(v, w)
