@@ -22,7 +22,7 @@ def weighted_sum_1d(v: np.ndarray, w: np.ndarray) -> float:
     @pre v.shape == w.shape
     @details np.dot(w, v)
     """
-    raise NotImplementedError("C1 : weighted_sum_1d")
+    return np.dot(w, v)
 
 
 # 2D : toutes les règles sont des règles produit, pas besoin de construire
@@ -41,4 +41,13 @@ def weighted_sum_2d(V: np.ndarray, wx: np.ndarray, wy: np.ndarray) -> float:
     @details wx @ V @ wy, sans construire la matrice des poids
              de taille (len(wx), len(wy))
     """
-    raise NotImplementedError("C1 : weighted_sum_2d")
+    V_arr = np.asarray(V)
+    wx_arr = np.asarray(wx)
+    wy_arr = np.asarray(wy)
+
+    if V_arr.shape != (wx_arr.shape[0], wy_arr.shape[0]):
+        raise ValueError(
+            "Forme incompatible"
+        )
+
+    return float(wx_arr @ V_arr @ wy_arr)
