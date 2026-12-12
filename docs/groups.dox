@@ -1,0 +1,192 @@
+/**
+@defgroup ipsdev IPS-DEV (C++)
+@brief Densité nucléaire locale en C++ : polynômes, base, algorithmes rho_*, benchmark. Voir @ref page_ipsdev.
+
+@defgroup ipsdev_tests Tests IPS-DEV
+@ingroup ipsdev
+@brief Tests CxxTest et test du wrapper Python historique.
+
+@defgroup ipsprod IPS-PROD (Python)
+@brief Intégration numérique et observables en Python, à partir des bindings SWIG. Voir @ref page_ipsprod.
+
+@defgroup ipsprod_bindings Bindings SWIG
+@ingroup ipsprod
+@brief Module Python density_simulation, généré par SWIG à partir du code C++. Voir @ref page_bindings.
+
+@defgroup ipsprod_tests Tests IPS-PROD
+@ingroup ipsprod
+@brief Tests unitaires Python (unittest), un fichier par module.
+*/
+
+/**
+@file basis.hpp
+@ingroup ipsdev
+*/
+/**
+@file basis.cpp
+@ingroup ipsdev
+*/
+/**
+@file poly.hpp
+@ingroup ipsdev
+*/
+/**
+@file poly.cpp
+@ingroup ipsdev
+*/
+/**
+@file simulation.hpp
+@ingroup ipsdev
+*/
+/**
+@file simulation.cpp
+@ingroup ipsdev
+@brief Algorithmes de calcul de la densité locale rho(r_perp, z), du naïf à ultimate.
+*/
+/**
+@file bench.hpp
+@ingroup ipsdev
+*/
+/**
+@file bench.cpp
+@ingroup ipsdev
+*/
+/**
+@file main.cpp
+@ingroup ipsdev
+*/
+/**
+@file wrapper.cpp
+@ingroup ipsdev
+*/
+/**
+@file generation_wrapper_v0.py
+@ingroup ipsdev
+@brief Script de génération des figures de densité avec le wrapper simulation_cpp.
+*/
+/**
+@file test_basis.h
+@ingroup ipsdev_tests
+*/
+/**
+@file test_mandatory.h
+@ingroup ipsdev_tests
+*/
+/**
+@file test_poly.h
+@ingroup ipsdev_tests
+*/
+/**
+@file tests_wrapper.py
+@ingroup ipsdev_tests
+@brief Test du module Python historique ipsdev.
+*/
+/**
+@file density_simulation.h
+@ingroup ipsprod_bindings
+*/
+/**
+@file density_simulation.i
+@ingroup ipsprod_bindings
+*/
+/**
+@file setup.py
+@ingroup ipsprod_bindings
+*/
+/**
+@file __init__.py
+@ingroup ipsprod
+*/
+/**
+@file aliases.py
+@ingroup ipsprod
+*/
+/**
+@file o1_nucleus.py
+@ingroup ipsprod
+*/
+/**
+@file c1_weighted_sum.py
+@ingroup ipsprod
+*/
+/**
+@file c2_newton_cotes.py
+@ingroup ipsprod
+*/
+/**
+@file c3_quadrature.py
+@ingroup ipsprod
+*/
+/**
+@file o2_o3_observables.py
+@ingroup ipsprod
+*/
+/**
+@file o4_overlap.py
+@ingroup ipsprod
+*/
+/**
+@file e1_convergence.py
+@ingroup ipsprod
+*/
+/**
+@file e2_exact_quadrature.py
+@ingroup ipsprod
+*/
+/**
+@file v1_density3d.py
+@ingroup ipsprod
+*/
+/**
+@file v2_vtk_viewer.py
+@ingroup ipsprod
+*/
+/**
+@file v3_export_vti.py
+@ingroup ipsprod
+*/
+/**
+@file test_bindings.py
+@ingroup ipsprod_tests
+@brief Tests des bindings SWIG density_simulation.
+*/
+/**
+@file test_c1_weighted_sum.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_c2_newton_cotes.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_c3_quadrature.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_e1_convergence.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_e2_exact_quadrature.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_o1_nucleus.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_o2_o3_observables.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_o4_overlap.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_v1_density3d.py
+@ingroup ipsprod_tests
+*/
+/**
+@file test_v3_export_vti.py
+@ingroup ipsprod_tests
+*/

@@ -1,3 +1,14 @@
+/**
+ * @file density_simulation.i
+ * @brief Interface SWIG du module Python density_simulation.
+ * @details Expose Basis (basis.hpp), les fonctions rho_* (simulation.hpp) et
+ *          arma_load_mat (density_simulation.h). armanpy.i convertit les
+ *          tableaux NumPy en arma::vec / arma::mat et inversement. Les
+ *          exceptions C++ deviennent des exceptions Python (RuntimeError,
+ *          IndexError).
+ * @date 2026-11-25
+ * @copyright Copyright (c) 2026
+ */
 %module density_simulation
 %include "exception.i"
 

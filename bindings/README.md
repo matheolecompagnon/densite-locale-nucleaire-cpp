@@ -12,7 +12,10 @@ source .venv/bin/activate
 
 ```bash
 make
+make
 ```
+
+Il faut lancer `make` deux fois : SWIG génère `density_simulation.py` pendant le premier passage, trop tard pour qu'il soit installé. Le second passage l'installe. Sans lui, l'import fonctionne tant que `bindings/density_simulation.py` existe, mais plus après `make clean`.
 
 
 ## 3. Tester

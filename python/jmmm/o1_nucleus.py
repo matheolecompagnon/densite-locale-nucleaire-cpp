@@ -18,6 +18,9 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.append(os.path.join(ROOT, "bindings"))
 
+## Dictionnaire des nombres quantiques et leur index
+_states = None
+
 import density_simulation as ds  # noqa: E402
 
 ## Paramètres de la base, valeurs du sujet IPS-PROD
@@ -36,19 +39,20 @@ RHO_PATH = "data/rho.arma"
 def load_basis() -> "ds.Basis":
     """!
     @brief Construit la base du binding avec les paramètres du projet
-    @return ds.Basis base (BR, BZ, N, Q)
+    @return ds.Basis (BR,BZ,N,Q)
     """
-    raise NotImplementedError("O1 : load_basis")
+    return ds.Basis(BR,BZ,N,Q)
 
 
 def load_rho_matrix(path: str = RHO_PATH) -> np.ndarray:
     """!
-    @brief Charge la matrice densité rho_(a b) depuis le fichier arma
+    @brief Charge la matrice densité rho_{a,b} depuis le fichier arma
     @param path chemin du fichier, relatif à la racine du dépôt
-    @return np.ndarray matrice (374, 374), ordre Fortran
-    @details M = np.zeros((1, 1), order="F") puis ds.arma_load_mat(M, path)
+    @return np.ndarray (374, 374), ordre Fortran
     """
-    raise NotImplementedError("O1 : load_rho_matrix")
+    M = np.zeros((1,1), order="F")
+    ds.arma_load_mat(M,path)
+    return M
 
 
 def rho(rs: np.ndarray, zs: np.ndarray) -> np.ndarray:
@@ -56,12 +60,11 @@ def rho(rs: np.ndarray, zs: np.ndarray) -> np.ndarray:
     @brief Densité locale rho(r_perp, z) sur une grille
     @param rs points en r_perp
     @param zs points en z
-    @return np.ndarray matrice (len(rs), len(zs))
+    @return np.ndarray (len(rs), len(zs))
     @pre exécution depuis la racine du dépôt (rho_ultimate lit data/rho.arma)
-    @details appelle ds.rho_ultimate(rs, zs, len(rs), len(zs))
     @post rho[i, j] = rho(rs[i], zs[j]) (orientation corrigée en B0)
     """
-    raise NotImplementedError("O1 : rho")
+    return ds.rho_ultimate(rs, zs, len(rs), len(zs))
 
 
 def triplet_to_index(basis: "ds.Basis", m: int, n: int, nz: int) -> int:
@@ -72,12 +75,26 @@ def triplet_to_index(basis: "ds.Basis", m: int, n: int, nz: int) -> int:
     @param n quantum number
     @param nz quantum number
     @return int indice i tel que M[i, j] = rho(m, n, nz, m_j, n_j, nz_j)
-    @pre 0 <= m < basis.mMax ; 0 <= n < basis.nMax(m) ; 0 <= nz < basis.n_zMax(m, n)
+    @pre 0 <= m < basis.mMax ; 0 <= n < basis.nMax[m] ; 0 <= nz < basis.n_zMax[m, n]
     @post 0 <= i < 374 ; triplet_to_index et index_to_triplet sont réciproques l'une de l'autre
-    @details utilise basis.nMax et basis.n_zMax du binding
+    @details utilise les tableaux basis.mMax, basis.nMax[m] et basis.n_zMax[m, n] du binding
     """
-    raise NotImplementedError("O1 : triplet_to_index")
-
+    if m<0 or m>=basis.mMax:
+        raise ValueError(f"m doit être tel que 0 <= m < basis.mMax, reçu {m}")
+    elif n<0 or n>=basis.nMax[m]:
+        raise ValueError(f"n doit être tel que 0 <= n < basis.nMax[m], reçu {n}")
+    elif nz<0 or nz>=basis.n_zMax[m][n]:
+        raise ValueError(f"n_z doit être tel que 0 <= n_z < basis.n_zMax[m][n], reçu {nz}")
+    
+    global _states
+    if (_states is None):
+        _states=[]
+        for m_ in range(basis.mMax):
+            for n_ in range(basis.nMax[m_]):
+                for nz_ in range(basis.n_zMax[m_][n_]):
+                    _states.append((m_,n_,nz_))
+                    
+    return _states.index((m,n,nz))
 
 def index_to_triplet(basis: "ds.Basis", i: int) -> tuple[int, int, int]:
     """!
@@ -88,4 +105,15 @@ def index_to_triplet(basis: "ds.Basis", i: int) -> tuple[int, int, int]:
     @pre 0 <= i < 374
     @post triplet valide au sens des préconditions de triplet_to_index
     """
-    raise NotImplementedError("O1 : index_to_triplet")
+    if i<0 or i>= 374:
+        raise ValueError(f"i doit être tel que 0 <= i < 374, reçu : {i}")
+    
+    global _states
+    if (_states is None):
+        _states=[]
+        for m_ in range(basis.mMax):
+            for n_ in range(basis.nMax[m_]):
+                for nz_ in range(basis.n_zMax[m_][n_]):
+                    _states.append((m_,n_,nz_))
+                    
+    return _states[i]
