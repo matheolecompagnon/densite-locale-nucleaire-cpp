@@ -1,5 +1,5 @@
 /**
- * @file test_poly.hpp
+ * @file test_poly.h
  * @author Mathéo LECOMPAGNON
  * @brief Ce fichier décrit les tests de la classe poly.
  * @version 0.2

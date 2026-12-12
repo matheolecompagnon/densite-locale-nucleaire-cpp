@@ -1,5 +1,5 @@
 /**
- * @file test_mandatory.hpp
+ * @file test_mandatory.h
  * @author Mathéo LECOMPAGNON
  * @brief Ce fichier décrit les tests obligatoires.
  * @version 0.1

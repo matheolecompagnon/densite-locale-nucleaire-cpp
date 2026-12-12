@@ -1042,7 +1042,7 @@ arma::mat rho_ultimate(const arma::vec rVals, const arma::vec zVals, int nbR, in
         // Remplissage ultra rapide : on combine les vecteurs 1D précalculés (produit externe)
         for (int k = 0; k < K_m; ++k) {
             const auto& state = states[indices[k]];
-            F_m.col(k) = arma::vectorise(R_memo[state.m][state.n] * Z_memo[state.n_z].t());
+            F_m.col(k) = arma::vectorise(Z_memo[state.n_z] * R_memo[state.m][state.n].t());
         }
 
         // Extraction du sous-bloc de densité associé au moment m

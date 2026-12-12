@@ -78,7 +78,7 @@ OPTIMIZE_OUTPUT_VHDL   = NO
 
 OPTIMIZE_OUTPUT_SLICE  = NO
 
-EXTENSION_MAPPING      =
+EXTENSION_MAPPING      = i=C++
 
 MARKDOWN_SUPPORT       = YES
 
@@ -230,7 +230,7 @@ WARN_LINE_FORMAT       = "at line $line of file $file"
 
 WARN_LOGFILE           =
 
-INPUT                  = ../src ../tests/ ../include/ ../python/ mainpage.md
+INPUT                  = mainpage.md ipsdev.md ipsprod.md bindings.md groups.dox ../include/ ../src ../tests/ ../python/ ../bindings/density_simulation.h ../bindings/density_simulation.i ../bindings/setup.py
 
 INPUT_ENCODING         = UTF-8
 
@@ -297,7 +297,7 @@ EXCLUDE_PATTERNS       =
 
 EXCLUDE_SYMBOLS        =
 
-EXAMPLE_PATH           =
+EXAMPLE_PATH           = ../bindings
 
 EXAMPLE_PATTERNS       = *
 

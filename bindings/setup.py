@@ -1,3 +1,12 @@
+"""!
+@file setup.py
+@brief Compilation de l'extension _density_simulation avec setuptools et SWIG.
+@details Compile density_simulation.i avec src/simulation.cpp, src/basis.cpp
+         et src/poly.cpp, et lie Armadillo. Appelé par make (pip install .),
+         la version et les dépendances étant dans pyproject.toml.
+@date 2026-11-25
+@copyright Copyright (c) 2026
+"""
 import numpy
 import os
 from setuptools import setup, Extension
