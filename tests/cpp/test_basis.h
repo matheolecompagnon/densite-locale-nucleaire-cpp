@@ -1,5 +1,5 @@
 /**
- * @file test_basis.hpp
+ * @file test_basis.h
  * @author Mathéo LECOMPAGNON
  * @author Jean-Marie ASSOGBA
  * @brief Ce fichier décrit les tests de la classe Basis.

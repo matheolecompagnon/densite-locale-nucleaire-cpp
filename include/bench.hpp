@@ -2,7 +2,7 @@
 #define __BENCH_HPP__
 
 /**
- * @file bench.cpp
+ * @file bench.hpp
  * @author Mathéo LECOMPAGNON
  * @author Jean-Marie ASSOGBA
  * @brief Ce fichier décrit l'entête de la classe Bench.

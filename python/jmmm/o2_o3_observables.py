@@ -1,8 +1,8 @@
 """!
 @file o2_o3_observables.py
 @author à compléter (responsable des tâches O2 et O3)
-@brief Noyaux des observables et calcul de <r_perp>, <z>, <Q20> par intégration.
-@details <X> = 2 pi integral integral noyau(r_perp, z) rho(r_perp, z) dr_perp dz,
+@brief Noyaux des observables et calcul de r_perp, z et Q20 par intégration.
+@details valeur moyenne de X = 2 pi integral integral noyau(r_perp, z) rho(r_perp, z) dr_perp dz,
          rho étant fournie par nucleus.rho (binding rho_ultimate, boîte noire).
          La méthode d'intégration est passée en paramètre (Integrator2D) :
          ce module n'importe pas c2_newton_cotes.
@@ -36,7 +36,7 @@ def compute_observable(op: str, rs: np.ndarray, zs: np.ndarray,
                         integrator: Integrator2D,
                         rho_path: str = nucleus.RHO_PATH) -> float:
     """!
-    @brief Calcule l'observable <op> par intégration numérique (sans HO repr)
+    @brief Calcule la valeur moyenne de l'observable op par intégration numérique (sans HO repr)
     @param op une de {"r", "z", "Q20"}
     @param rs subdivision régulière de [r_min, r_max]
     @param zs subdivision régulière de [z_min, z_max]
