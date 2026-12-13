@@ -65,4 +65,9 @@ def compute_observable(op: str, rs: np.ndarray, zs: np.ndarray,
              binding est donc appelé sur les axes que la méthode demande
              (points de la grille ou milieux)
     """
-    raise NotImplementedError("O3 : compute_observable")
+    kernel = observable_kernel(op)
+
+    def f(xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
+        return kernel(xs, ys) * nucleus.rho(xs, ys)
+
+    return 2.0 * np.pi * integrator(f, rs, zs)

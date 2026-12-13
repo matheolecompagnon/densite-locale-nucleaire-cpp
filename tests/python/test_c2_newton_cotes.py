@@ -191,7 +191,7 @@ class TestNewtonCotes(unittest.TestCase):
     def test_left_rectangle_error_x_plus_y(self):
         """f = x + y sur [0,1]^2 : erreur exactement Delta_x"""
 
-        f = lambda x, y: x + y
+        f = lambda x, y: np.add.outer(x, y)  # matrice x_i + y_j
         exact = 1.0
 
         n_points = 101
@@ -262,7 +262,7 @@ class TestNewtonCotes(unittest.TestCase):
 
         g = lambda x: np.exp(-0.3 * x) * np.cos(2.0 * x) + 1.0
         h = lambda y: np.sin(3.0 * y) + 0.5 * np.power(y, 2)
-        f_2d = lambda x, y: g(x) * h(y)
+        f_2d = lambda x, y: np.outer(g(x), h(y))  # matrice g(x_i) h(y_j)
 
         # Nombre pair d'intervalles (len(xs) - 1 et len(ys) - 1 pairs) pour Simpson
         
