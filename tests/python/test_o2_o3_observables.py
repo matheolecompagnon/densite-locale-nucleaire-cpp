@@ -28,15 +28,33 @@ class TestObservables(unittest.TestCase):
 
     def test_kernels_asymmetric_points(self):
         """O2 : valeurs sur des points (r, z) asymétriques"""
-        self.skipTest("à écrire (O2 / O3)")
+        xs = np.array([0.5, 1.0, 2.0])
+        ys = np.array([-1.0, 3.0])
+        c = 0.25 * np.sqrt(5.0 / np.pi)
+
+        K_r = observables.observable_kernel("r")(xs, ys)
+        K_z = observables.observable_kernel("z")(xs, ys)
+        K_q = observables.observable_kernel("Q20")(xs, ys)
+
+        for i in range(len(xs)):
+            for j in range(len(ys)):
+                r, z = xs[i], ys[j]
+                self.assertAlmostEqual(K_r[i, j], r * r, delta=1e-12)
+                self.assertAlmostEqual(K_z[i, j], z * r, delta=1e-12)
+                self.assertAlmostEqual(K_q[i, j], c * (2 * z * z - r * r) * r, delta=1e-12)
 
     def test_kernels_shape(self):
         """O2 : forme (len(xs), len(ys))"""
-        self.skipTest("à écrire (O2 / O3)")
+        xs = np.linspace(0.0, 5.0, 7)
+        ys = np.linspace(-4.0, 4.0, 4)
+        for op in ("r", "z", "Q20"):
+            K = observables.observable_kernel(op)(xs, ys)
+            self.assertEqual(K.shape, (7, 4))
 
     def test_unknown_operator(self):
         """O2 : opérateur inconnu -> erreur"""
-        self.skipTest("à écrire (O2 / O3)")
+        with self.assertRaises(ValueError):
+            observables.observable_kernel("foo")
 
     def test_particle_number(self):
         """O3 : <1> ~ Tr(rho)"""
