@@ -28,7 +28,7 @@ class TestNewtonCotes(unittest.TestCase):
         """exacte pour les polynômes de degré 0"""
 
         # 1. Calcule P(x) = 8
-        fun_const = lambda x: 8.0
+        fun_const = lambda x: np.full_like(x, 8.0)
 
         # 2. Calcule P(x) = x^8 - 4x^2 - 3x + 2
         fun_poly = lambda x: np.power(x, 8) - 4 * np.power(x, 2) - 3 * x + 2.0

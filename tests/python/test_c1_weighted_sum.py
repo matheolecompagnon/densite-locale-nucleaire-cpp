@@ -47,129 +47,80 @@ class TestWeightedSum(unittest.TestCase):
             for i in range(len(w)):
                 sum_naif += y[i] * w[i]
 
-        sum_poly_naif = 0.0
-        for i in range(10) :
-            sum_poly_naif += fun_poly(x[i])*w[i]
-        
-        y = fun_poly(x)
-        sum_poly_pond = c1.weighted_sum_1d(w,y)
+            sum_pond = c1.weighted_sum_1d(y, w)
+            self.assertAlmostEqual(float(sum_naif), float(sum_pond), delta=1e-10)
 
-        self.assertAlmostEqual(float(sum_poly_pond), float(sum_poly_naif), delta=1e-6)
 
+    def test_2d_matches_naive_loop(self):
+        """weighted_sum_2d == double boucle naïve sur des tableaux"""
+
+        # 1. Calcule P(x, y) = x^4 * y^2 - 3 * x * y^3 + 2 * y - 1
         fun_poly_2d = lambda x, y: (
             np.power(x, 4) * np.power(y, 2)
             - 3.0 * x * np.power(y, 3)
             + 2.0 * y
             - 1.0
         )
+
+        # 2. Calcule f(x, y) = exp(-0.25*(x + y)) * sin(3*x^2 + 2*y) + 2.5*cos(7*x - 5*y)
         fun_trigo_2d = lambda x, y: (
             np.exp(-0.25 * (x + y)) * np.sin(3.0 * np.power(x, 2) + 2.0 * y)
             + 2.5 * np.cos(7.0 * x - 5.0 * y)
         )
+
+        # 3. Calcule h(x, y) = 12 / cosh^2(15*(x - 0.4)) * exp(-8*(y - 0.6)^2) + 1.5*|sin(6*x + 4*y)|*cos(11*y)
         fun_bizzare_2d = lambda x, y: (
             12.0 / np.cosh(15.0 * (x - 0.4)) ** 2 * np.exp(-8.0 * np.power(y - 0.6, 2))
             + 1.5 * np.abs(np.sin(6.0 * x + 4.0 * y)) * np.cos(11.0 * y)
         )
 
-        sum_trigo_naif = 0.0
-        for i in range(10) :
-            sum_trigo_naif += fun_trigo(x[i])*w[i]
-        
-        y = fun_trigo(x)
-        sum_trigo_pond = c1.weighted_sum_1d(w,y)
+        # Points sur [0, 1] en x (8 points) et en y (6 points)
+        x = np.linspace(0.0, 1.0, 8)
+        y = np.linspace(0.0, 1.0, 6)
+
+        # Poids 1D associés à x et y
+        wx = np.array([0.04, 0.10, 0.16, 0.20, 0.20, 0.16, 0.10, 0.04])
+        wy = np.array([0.08, 0.17, 0.25, 0.25, 0.17, 0.08])
 
         X, Y = np.meshgrid(x, y, indexing="ij")
 
-        for fun_2d in (fun_poly_2d, fun_trigo_2d, fun_bizzare_2d):
-            V = fun_2d(X, Y)
-            sum_naif = 0.0
-            for i in range(len(wx)):
-                for j in range(len(wy)):
-                    sum_naif += wx[i] * wy[j] * V[i, j]
+        # Test 1 : polynôme 2D
+        V = fun_poly_2d(X, Y)
+        sum_poly_naif = 0.0
+        for i in range(len(wx)):
+            for j in range(len(wy)):
+                sum_poly_naif += wx[i] * wy[j] * V[i, j]
 
-            sum_pond = c1_weighted_sum.weighted_sum_2d(V, wx, wy)
-            self.assertAlmostEqual(float(sum_naif), float(sum_pond), delta=1e-10)
+        sum_poly_pond = c1.weighted_sum_2d(V, wx, wy)
+        self.assertAlmostEqual(float(sum_poly_naif), float(sum_poly_pond), delta=1e-10)
 
+        # Test 2 : fonction trigonométrique / exponentielle 2D
+        V = fun_trigo_2d(X, Y)
+        sum_trigo_naif = 0.0
+        for i in range(len(wx)):
+            for j in range(len(wy)):
+                sum_trigo_naif += wx[i] * wy[j] * V[i, j]
+
+        sum_trigo_pond = c1.weighted_sum_2d(V, wx, wy)
+        self.assertAlmostEqual(float(sum_trigo_naif), float(sum_trigo_pond), delta=1e-10)
+
+        # Test 3 : fonction à pic + terme en valeur absolue 2D
+        V = fun_bizzare_2d(X, Y)
         sum_bizzare_naif = 0.0
-        for i in range(10) :
-            sum_bizzare_naif += fun_bizzare(x[i])*w[i]
-        
-        y = fun_bizzare(x)
-        sum_bizzare_pond = c1.weighted_sum_1d(w,y)
+        for i in range(len(wx)):
+            for j in range(len(wy)):
+                sum_bizzare_naif += wx[i] * wy[j] * V[i, j]
 
-        self.assertAlmostEqual(float(sum_bizzare_naif), float(sum_bizzare_pond), delta=1e-6)
+        sum_bizzare_pond = c1.weighted_sum_2d(V, wx, wy)
+        self.assertAlmostEqual(float(sum_bizzare_naif), float(sum_bizzare_pond), delta=1e-10)
 
-
-def test_2d_matches_naive_loop(self):
-    """weighted_sum_2d == double boucle naïve sur des tableaux"""
-
-    # 1. Calcule P(x, y) = x^4 * y^2 - 3 * x * y^3 + 2 * y - 1
-    fun_poly_2d = lambda x, y: (
-        np.power(x, 4) * np.power(y, 2)
-        - 3.0 * x * np.power(y, 3)
-        + 2.0 * y
-        - 1.0
-    )
-
-    # 2. Calcule f(x, y) = exp(-0.25*(x + y)) * sin(3*x^2 + 2*y) + 2.5*cos(7*x - 5*y)
-    fun_trigo_2d = lambda x, y: (
-        np.exp(-0.25 * (x + y)) * np.sin(3.0 * np.power(x, 2) + 2.0 * y)
-        + 2.5 * np.cos(7.0 * x - 5.0 * y)
-    )
-
-    # 3. Calcule h(x, y) = 12 / cosh^2(15*(x - 0.4)) * exp(-8*(y - 0.6)^2) + 1.5*|sin(6*x + 4*y)|*cos(11*y)
-    fun_bizzare_2d = lambda x, y: (
-        12.0 / np.cosh(15.0 * (x - 0.4)) ** 2 * np.exp(-8.0 * np.power(y - 0.6, 2))
-        + 1.5 * np.abs(np.sin(6.0 * x + 4.0 * y)) * np.cos(11.0 * y)
-    )
-
-    # Points sur [0, 1] en x (8 points) et en y (6 points)
-    x = np.linspace(0.0, 1.0, 8)
-    y = np.linspace(0.0, 1.0, 6)
-
-    # Poids 1D associés à x et y
-    wx = np.array([0.04, 0.10, 0.16, 0.20, 0.20, 0.16, 0.10, 0.04])
-    wy = np.array([0.08, 0.17, 0.25, 0.25, 0.17, 0.08])
-
-    X, Y = np.meshgrid(x, y, indexing="ij")
-
-    # Test 1 : polynôme 2D
-    V = fun_poly_2d(X, Y)
-    sum_poly_naif = 0.0
-    for i in range(len(wx)):
-        for j in range(len(wy)):
-            sum_poly_naif += wx[i] * wy[j] * V[i, j]
-
-    sum_poly_pond = c1.weighted_sum_2d(V, wx, wy)
-    self.assertAlmostEqual(float(sum_poly_naif), float(sum_poly_pond), delta=1e-10)
-
-    # Test 2 : fonction trigonométrique / exponentielle 2D
-    V = fun_trigo_2d(X, Y)
-    sum_trigo_naif = 0.0
-    for i in range(len(wx)):
-        for j in range(len(wy)):
-            sum_trigo_naif += wx[i] * wy[j] * V[i, j]
-
-    sum_trigo_pond = c1.weighted_sum_2d(V, wx, wy)
-    self.assertAlmostEqual(float(sum_trigo_naif), float(sum_trigo_pond), delta=1e-10)
-
-    # Test 3 : fonction à pic + terme en valeur absolue 2D
-    V = fun_bizzare_2d(X, Y)
-    sum_bizzare_naif = 0.0
-    for i in range(len(wx)):
-        for j in range(len(wy)):
-            sum_bizzare_naif += wx[i] * wy[j] * V[i, j]
-
-    sum_bizzare_pond = c1.weighted_sum_2d(V, wx, wy)
-    self.assertAlmostEqual(float(sum_bizzare_naif), float(sum_bizzare_pond), delta=1e-10)
-
-    '''def test_shape_mismatch(self):
+    def test_shape_mismatch(self):
         """formes incompatibles -> erreur"""
         with self.assertRaises(ValueError):
-            c1_weighted_sum.weighted_sum_1d(np.ones(5), np.ones(4))
+            c1.weighted_sum_1d(np.ones(5), np.ones(4))
 
         with self.assertRaises(ValueError):
-            c1_weighted_sum.weighted_sum_2d(np.ones((4, 3)), np.ones(5), np.ones(3))
+            c1.weighted_sum_2d(np.ones((4, 3)), np.ones(5), np.ones(3))
 
 
 if __name__ == "__main__":
