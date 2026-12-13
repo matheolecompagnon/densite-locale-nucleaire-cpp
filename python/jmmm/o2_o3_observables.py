@@ -29,7 +29,19 @@ def observable_kernel(op: str) -> Function2D:
     @details vectorisée (pas de boucle Python) ; le résultat est directement
              composable avec l'évaluateur de rho (produit terme à terme)
     """
-    raise NotImplementedError("O2 : observable_kernel")
+    if op not in ("r", "z", "Q20"):
+        raise ValueError(f"opérateur inconnu : {op!r} (attendu : 'r', 'z' ou 'Q20')")
+
+    def kernel(xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
+        # R[i, j] = xs[i] (r_perp), Z[i, j] = ys[j] (z)
+        R, Z = np.meshgrid(xs, ys, indexing="ij")
+        if op == "r":
+            return R * R
+        if op == "z":
+            return Z * R
+        return 0.25 * np.sqrt(5.0 / np.pi) * (2.0 * Z**2 - R**2) * R
+
+    return kernel
 
 
 def compute_observable(op: str, rs: np.ndarray, zs: np.ndarray,
