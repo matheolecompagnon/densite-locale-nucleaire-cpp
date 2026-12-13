@@ -23,7 +23,30 @@ from .c1_weighted_sum import weighted_sum_1d, weighted_sum_2d
 from .aliases import Function1D, Function2D
 
 
-# ---------------------------------------------------------------- 2D
+#helper interne pour valider une subdivision régulière croissante et retourner le pas
+def _pas_regulier(axe: np.ndarray, nom: str) -> float:
+    if axe.ndim != 1 or len(axe) < 2:
+        raise ValueError(f"{nom} doit être un tableau 1D d'au moins 2 points.")
+    diffs = np.diff(axe)
+    if np.any(diffs <= 0.0):
+        raise ValueError(f"{nom} doit être strictement croissant.")
+    pas = float(diffs[0])
+    if not np.allclose(diffs, pas, rtol=1e-12, atol=1e-14):
+        raise ValueError(f"{nom} doit être une subdivision régulière.")
+    return pas
+
+
+# helper interne pour garantir que l'évaluation de f a la forme attendue (évite qu'un scalaire passe ou échoue sans message clair)
+def _evaluer_forme(valeurs, forme_attendue: tuple[int, ...], nom_f: str = "f") -> np.ndarray:
+    arr = np.asarray(valeurs, dtype=float)
+    if arr.shape != forme_attendue:
+        raise ValueError(
+            f"{nom_f} doit renvoyer un tableau de forme {forme_attendue}, reçu {arr.shape}."
+        )
+    return arr
+
+
+
 
 def integrate_left_rectangle_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     """!
@@ -39,26 +62,19 @@ def integrate_left_rectangle_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     xs_arr = np.asarray(xs, dtype=float)
     ys_arr = np.asarray(ys, dtype=float)
 
-    # Nombre de points et nombre d'intervalles sur chaque axe
     nb_x = len(xs_arr)
     nb_y = len(ys_arr)
     n_x = nb_x - 1
     n_y = nb_y - 1
 
-    if n_x <= 0 or n_y <= 0:
-        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+    #validation de la régularité et de l'ordre croissant des subdivisions xs et ys
+    dx = _pas_regulier(xs_arr, "xs")
+    dy = _pas_regulier(ys_arr, "ys")
 
-    # Pas réguliers de la subdivision
-    dx = xs_arr[1] - xs_arr[0]
-    dy = ys_arr[1] - ys_arr[0]
-
-    # Grille 2D : R[i, j] = xs_arr[i], Z[i, j] = ys_arr[j]
     R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
+    #vérification explicite de la forme (nb_x, nb_y) retournée par f
+    V = _evaluer_forme(f(R, Z), (nb_x, nb_y))
 
-    # Valeurs aux noeuds V[i, j] de forme (nb_x, nb_y)
-    V = np.asarray(f(R, Z), dtype=float)
-
-    # Poids : dx pour i < n_x et 0.0 pour le dernier point (i == n_x) ; idem pour y
     wx = np.array([dx if i < n_x else 0.0 for i in range(nb_x)], dtype=float)
     wy = np.array([dy if j < n_y else 0.0 for j in range(nb_y)], dtype=float)
 
@@ -79,28 +95,20 @@ def integrate_midpoint_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     xs_arr = np.asarray(xs, dtype=float)
     ys_arr = np.asarray(ys, dtype=float)
 
-    # Nombre d'intervalles sur chaque axe
     n_x = len(xs_arr) - 1
     n_y = len(ys_arr) - 1
 
-    if n_x <= 0 or n_y <= 0:
-        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+    #validation de la régularité et de l'ordre croissant des subdivisions xs et ys
+    dx = _pas_regulier(xs_arr, "xs")
+    dy = _pas_regulier(ys_arr, "ys")
 
-    # Pas réguliers sur x et y
-    dx = xs_arr[1] - xs_arr[0]
-    dy = ys_arr[1] - ys_arr[0]
-
-    # Coordonnées des milieux de chaque intervalle (de longueurs n_x et n_y)
     mid_x = 0.5 * (xs_arr[:-1] + xs_arr[1:])
     mid_y = 0.5 * (ys_arr[:-1] + ys_arr[1:])
 
-    # Grille 2D des milieux de forme (n_x, n_y)
     R_mid, Z_mid = np.meshgrid(mid_x, mid_y, indexing="ij")
+    #vérification explicite de la forme (n_x, n_y) retournée par f sur la grille des milieux
+    V = _evaluer_forme(f(R_mid, Z_mid), (n_x, n_y))
 
-    # Valeurs de f aux milieux des pavés
-    V = np.asarray(f(R_mid, Z_mid), dtype=float)
-
-    # Poids 1D égaux aux pas dx et dy sur chacun des n_x et n_y milieux
     wx = np.full(n_x, dx, dtype=float)
     wy = np.full(n_y, dy, dtype=float)
 
@@ -122,20 +130,15 @@ def integrate_trapezoid_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
 
     nb_x = len(xs_arr)
     nb_y = len(ys_arr)
-    n_x = nb_x - 1
-    n_y = nb_y - 1
 
-    if n_x <= 0 or n_y <= 0:
-        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+    #validation de la régularité et de l'ordre croissant des subdivisions xs et ys
+    dx = _pas_regulier(xs_arr, "xs")
+    dy = _pas_regulier(ys_arr, "ys")
 
-    dx = xs_arr[1] - xs_arr[0]
-    dy = ys_arr[1] - ys_arr[0]
-
-    # Grille 2D : R[i, j] = xs_arr[i], Z[i, j] = ys_arr[j]
     R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
-    V = np.asarray(f(R, Z), dtype=float)
+    #vérification explicite de la forme (nb_x, nb_y) retournée par f
+    V = _evaluer_forme(f(R, Z), (nb_x, nb_y))
 
-    # Poids 1D incluant le pas : 0.5 * delta aux bords, 1.0 * delta à l'intérieur
     wx = np.array(
         [dx * (0.5 if i == 0 or i == nb_x - 1 else 1.0) for i in range(nb_x)],
         dtype=float,
@@ -167,21 +170,19 @@ def integrate_simpson_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     n_x = nb_x - 1
     n_y = nb_y - 1
 
-    if n_x <= 0 or n_y <= 0:
-        raise ValueError("xs et ys doivent contenir au moins 2 points chacun.")
+    #validation de la régularité et de l'ordre croissant des subdivisions xs et ys
+    dx = _pas_regulier(xs_arr, "xs")
+    dy = _pas_regulier(ys_arr, "ys")
+
     if n_x % 2 != 0 or n_y % 2 != 0:
         raise ValueError(
             "Simpson exige un nombre pair d'intervalles n_x et n_y (len(xs)-1 et len(ys)-1 pairs)."
         )
 
-    dx = xs_arr[1] - xs_arr[0]
-    dy = ys_arr[1] - ys_arr[0]
-
-    # Grille 2D : R[i, j] = xs_arr[i], Z[i, j] = ys_arr[j]
     R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
-    V = np.asarray(f(R, Z), dtype=float)
+    #vérification explicite de la forme (nb_x, nb_y) retournée par f
+    V = _evaluer_forme(f(R, Z), (nb_x, nb_y))
 
-    # Suite 1, 4, 2, 4, ..., 2, 4, 1 multipliée par pas / 3
     def _poids_simpson_1d(nb_pts: int, pas: float) -> np.ndarray:
         coeffs = []
         for k in range(nb_pts):
@@ -200,8 +201,6 @@ def integrate_simpson_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
 
 
 # ---------------------------------------------------------------- 1D
-# Mêmes conventions, en un axe (xs : n_x intervalles). Servent aux tests
-# unitaires (degré d'exactitude) et à fabriquer les poids des versions 2D.
 
 def integrate_left_rectangle_1d(f, xs: np.ndarray) -> float:
     """!
@@ -215,13 +214,11 @@ def integrate_left_rectangle_1d(f, xs: np.ndarray) -> float:
     nb_x = len(xs_arr)
     n_x = nb_x - 1
 
-    if n_x <= 0:
-        raise ValueError("xs doit contenir au moins 2 points.")
+    #validation de la régularité et de l'ordre croissant de xs
+    dx = _pas_regulier(xs_arr, "xs")
+    #vérification explicite de la forme (nb_x,) retournée par f
+    v = _evaluer_forme(f(xs_arr), (nb_x,))
 
-    dx = xs_arr[1] - xs_arr[0]
-    v = np.asarray(f(xs_arr), dtype=float)
-
-    # Poids dx pour i < n_x (les n_x premiers points), et 0.0 pour le dernier point
     w = np.array([dx if i < n_x else 0.0 for i in range(nb_x)], dtype=float)
 
     return weighted_sum_1d(v, w)
@@ -238,16 +235,13 @@ def integrate_midpoint_1d(f, xs: np.ndarray) -> float:
     xs_arr = np.asarray(xs, dtype=float)
     n_x = len(xs_arr) - 1
 
-    if n_x <= 0:
-        raise ValueError("xs doit contenir au moins 2 points.")
+    #validation de la régularité et de l'ordre croissant de xs
+    dx = _pas_regulier(xs_arr, "xs")
 
-    dx = xs_arr[1] - xs_arr[0]
-
-    # Coordonnées des n_x milieux d'intervalles
     mid_x = 0.5 * (xs_arr[:-1] + xs_arr[1:])
-    v = np.asarray(f(mid_x), dtype=float)
+    #vérification explicite de la forme (n_x,) retournée par f sur les milieux
+    v = _evaluer_forme(f(mid_x), (n_x,))
 
-    # Chaque milieu a le poids dx
     w = np.full(n_x, dx, dtype=float)
 
     return weighted_sum_1d(v, w)
@@ -263,15 +257,12 @@ def integrate_trapezoid_1d(f, xs: np.ndarray) -> float:
     """
     xs_arr = np.asarray(xs, dtype=float)
     nb_x = len(xs_arr)
-    n_x = nb_x - 1
 
-    if n_x <= 0:
-        raise ValueError("xs doit contenir au moins 2 points.")
+    #validation de la régularité et de l'ordre croissant de xs
+    dx = _pas_regulier(xs_arr, "xs")
+    #vérification explicite de la forme (nb_x,) retournée par f
+    v = _evaluer_forme(f(xs_arr), (nb_x,))
 
-    dx = xs_arr[1] - xs_arr[0]
-    v = np.asarray(f(xs_arr), dtype=float)
-
-    # 0.5 * dx aux extrémités (0 et nb_x - 1), 1.0 * dx à l'intérieur
     w = np.array(
         [dx * (0.5 if i == 0 or i == nb_x - 1 else 1.0) for i in range(nb_x)],
         dtype=float,
@@ -293,15 +284,15 @@ def integrate_simpson_1d(f, xs: np.ndarray) -> float:
     nb_x = len(xs_arr)
     n_x = nb_x - 1
 
-    if n_x <= 0:
-        raise ValueError("xs doit contenir au moins 2 points.")
+    #validation de la régularité et de l'ordre croissant de xs
+    dx = _pas_regulier(xs_arr, "xs")
+
     if n_x % 2 != 0:
         raise ValueError("Simpson 1D exige un nombre pair d'intervalles n_x.")
 
-    dx = xs_arr[1] - xs_arr[0]
-    v = np.asarray(f(xs_arr), dtype=float)
+    #vérification explicite de la forme (nb_x,) retournée par f
+    v = _evaluer_forme(f(xs_arr), (nb_x,))
 
-    # Poids 1, 4, 2, 4, ..., 2, 4, 1 multipliés par dx / 3
     coeffs = []
     for k in range(nb_x):
         if k == 0 or k == nb_x - 1:
