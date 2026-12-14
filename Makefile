@@ -25,7 +25,7 @@ PY_NUMPY_INCLUDE := $(shell $(PYTHON) -c "import numpy; print(numpy.get_include(
 # ---------- Projet ----------
 main_exec    := model
 lib_files    := basis poly simulation bench
-test_headers := $(wildcard tests/test_*.h)
+test_headers := $(wildcard tests/cpp/test_*.h)
 
 # ---------- Options de compilation ----------
 COMMON   := -std=c++17 -Wall -Wextra -Werror -Iinclude
@@ -36,7 +36,11 @@ FLAGS_debug   := $(COMMON) -g -O0 -fsanitize=address -fno-omit-frame-pointer
 FLAGS_release := $(COMMON) -O0
 FLAGS_bench   := $(FLAGS_release) -DBENCH
 FLAGS_perf    := $(COMMON) -O0 -g -fno-omit-frame-pointer
+ifneq ($(PY_NUMPY_INCLUDE),)
 FLAGS_python  := $(FLAGS_release) -fPIC -I$(PY_NUMPY_INCLUDE)
+else
+FLAGS_python  := $(FLAGS_release) -fPIC
+endif
 
 exe_debug   := build/$(main_exec)-debug
 exe_release := build/$(main_exec)
@@ -69,7 +73,7 @@ bin:
 build:
 	mkdir -p $@
 
-.PHONY: all debug release bench perf run run-release test python generate clean
+.PHONY: all debug release bench perf run run-release test python bindings generate clean
 
 # ---------- Programme principal ----------
 all: debug
@@ -113,7 +117,14 @@ $(test_cpp): $(test_headers) | bin
 
 # ---------- Module Python (wrapper) & script de génération ----------
 PY_MODULE   := build/simulation_cpp.so
-PY_INCLUDES = $(shell $(PYTHON)-config --includes)
+# $(PYTHON)-config n'existe pas forcément (venv sans python3-config) :
+# repli sur sysconfig pour trouver les en-têtes Python.
+PY_CONFIG   := $(shell command -v $(PYTHON)-config 2>/dev/null)
+ifeq ($(PY_CONFIG),)
+PY_INCLUDES = $(shell $(PYTHON) -c "import sysconfig; print('-I' + sysconfig.get_paths()['include'])" 2>/dev/null)
+else
+PY_INCLUDES = $(shell $(PY_CONFIG) --includes)
+endif
 
 python: $(PY_MODULE)
 
@@ -124,6 +135,10 @@ generate: python
 	@printf "\n\n==== Lancement de generation_wrapper_v0.py ====\n\n"
 	PYTHONPATH=build $(PYTHON) python/jmmm/generation_wrapper_v0.py
 	@printf "\n\n================================================\n\n"
+
+# ---------- Bindings Python SWIG (chaîne pip + setuptools, consigne IPS-PROD) ----------
+bindings:
+	$(PYTHON) -m pip install ./bindings
 
 # ---------- Dépendances automatiques (headers) ----------
 -include $(wildcard bin/*.d)
