@@ -1,8 +1,8 @@
 # Soutenance IPS-PROD : ce qu'il faut dire
 
-Les slides sont dans `pres/ips-prod.html`. Elles ne gardent que des formules, des chiffres, des figures et quelques points courts. Le reste se dit à l'oral, et c'est ici. 17 slides pour 10 minutes, donc environ 35 secondes par slide. Les deux zooms du diagramme des tâches vont vite, les slides de résultats peuvent prendre un peu plus.
+Les slides sont dans `pres/index.html`. Elles ne gardent que des formules, des chiffres, des figures et quelques points courts. Le reste se dit à l'oral, et c'est ici. 17 slides pour 10 minutes, donc environ 35 secondes par slide. Les deux zooms du diagramme des tâches vont vite, les slides de résultats peuvent prendre un peu plus.
 
-Pour ouvrir : `pres/ips-prod.html` dans Firefox, flèches pour avancer, `p` pour le mode présentateur.
+Pour ouvrir : `pres/index.html` dans Firefox, flèches pour avancer, `p` pour le mode présentateur.
 
 Répartition proposée (à changer si besoin) :
 
@@ -162,7 +162,7 @@ Remercier, proposer les questions.
 
 ## À faire avant la soutenance
 
-- **Le sujet demande les slides dans `pres/index.html`, sur la branche `master`.** Il faudra renommer `ips-prod.html` en `index.html` (ou copier son contenu) avant la date limite.
+- **Le sujet demande les slides dans `pres/index.html`** : c'est fait (renommage de `ips-prod.html`).
 - **Répéter en chronométrant.** Objectif : 10 minutes, puis 5 minutes de questions.
 - **Préparer la démo VTK** sur la machine de la salle. Les captures de la slide 16 servent de secours.
 - **Capture ParaView** : si quelqu'un a ParaView, ouvrir le `.vti` exporté et ajouter la capture sur la slide 16.
