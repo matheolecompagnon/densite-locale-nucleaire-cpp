@@ -77,11 +77,6 @@
 @ingroup ipsdev_tests
 */
 /**
-@file tests_wrapper.py
-@ingroup ipsdev_tests
-@brief Test du module Python historique ipsdev.
-*/
-/**
 @file density_simulation.h
 @ingroup ipsprod_bindings
 */
