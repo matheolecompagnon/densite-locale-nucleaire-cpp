@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 40 1200 690" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="fg" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#555555"/></marker><marker id="fr" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b03a2e"/></marker></defs>
+<rect x="0" y="40" width="1200" height="690" fill="#ffffff"/>
+<rect x="10" y="50" width="220" height="395" fill="#e6e6e6" fill-opacity="0.35" stroke="#8a8a8a" stroke-width="0.8"/>
+<text x="18" y="66" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Socle C++</text>
+<rect x="250" y="50" width="230" height="395" fill="#dde8f3" fill-opacity="0.35" stroke="#6f8fb0" stroke-width="0.8"/>
+<text x="258" y="66" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Intégration numérique</text>
+<rect x="510" y="50" width="230" height="395" fill="#f6e7d3" fill-opacity="0.35" stroke="#b8925f" stroke-width="0.8"/>
+<text x="518" y="66" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Observables</text>
+<rect x="770" y="50" width="230" height="395" fill="#ebe1f0" fill-opacity="0.35" stroke="#94789f" stroke-width="0.8"/>
+<text x="778" y="66" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Études</text>
+<rect x="770" y="460" width="230" height="250" fill="#e0eedf" fill-opacity="0.35" stroke="#73956f" stroke-width="0.8"/>
+<text x="778" y="476" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Visualisation</text>
+<rect x="1030" y="50" width="150" height="660" fill="#f4dede" stroke="#a86b6b" stroke-width="0.8"/>
+<text x="1105" y="375" text-anchor="middle" font-size="16" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Soutenance</text>
+<text x="1105" y="395" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">10 min</text>
+<polyline points="115,172 115,258" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="210,290 520,290" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="620,258 620,236" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="115,322 115,460 760,460 760,505 780,505" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="360,142 360,198" fill="none" stroke="#b03a2e" stroke-width="1.8" marker-end="url(#fr)"/>
+<polyline points="260,110 252,110 252,350 260,350" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="460,230 490,230" fill="none" stroke="#b03a2e" stroke-width="1.8"/>
+<polyline points="460,350 490,350" fill="none" stroke="#555555" stroke-width="1.2"/>
+<polyline points="490,230 490,380" fill="none" stroke="#555555" stroke-width="1.2"/>
+<polyline points="490,230 490,200 520,200" fill="none" stroke="#b03a2e" stroke-width="1.8" marker-end="url(#fr)"/>
+<polyline points="490,380 520,380" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="620,142 620,168" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="620,322 620,348" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="720,200 780,200" fill="none" stroke="#b03a2e" stroke-width="1.8" marker-end="url(#fr)"/>
+<polyline points="720,380 780,380" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="750,380 750,215 780,215" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="980,200 1030,200" fill="none" stroke="#b03a2e" stroke-width="1.8" marker-end="url(#fr)"/>
+<polyline points="980,290 1030,290" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fg)"/>
+<polyline points="980,380 1030,380" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="880,547 880,563" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="780,530 770,530 770,675 780,675" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="980,595 1030,595" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="980,675 1030,675" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<rect x="20" y="88.0" width="190" height="84" fill="#e6e6e6" stroke="#444444" stroke-width="0.8"/>
+<text x="115.0" y="121" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Bindings Python</text>
+<text x="115.0" y="138" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">rPart, zPart, rho_ultimate</text>
+<text x="115.0" y="154" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">bindings/density_simulation.i</text>
+<text x="205" y="100.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MH</text>
+<rect x="20" y="258.0" width="190" height="64" fill="#e6e6e6" stroke="#444444" stroke-width="0.8"/>
+<text x="115.0" y="281" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Correction des rho_*</text>
+<text x="115.0" y="298" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">orientation, paramètres</text>
+<text x="115.0" y="314" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">src/simulation.cpp</text>
+<text x="205" y="270.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<rect x="260" y="78.0" width="200" height="64" fill="#dde8f3" stroke="#b03a2e" stroke-width="1.8"/>
+<text x="360.0" y="101" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Somme pondérée</text>
+<text x="360.0" y="118" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">sum w_i f(x_i)</text>
+<text x="360.0" y="134" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">c1_weighted_sum.py</text>
+<text x="455" y="90.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MG</text>
+<rect x="260" y="198.0" width="200" height="64" fill="#dde8f3" stroke="#b03a2e" stroke-width="1.8"/>
+<text x="360.0" y="221" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Newton-Cotes</text>
+<text x="360.0" y="238" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">rectangles, trapèzes, Simpson</text>
+<text x="360.0" y="254" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">c2_newton_cotes.py</text>
+<text x="455" y="210.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MG</text>
+<rect x="260" y="318.0" width="200" height="64" fill="#dde8f3" stroke="#444444" stroke-width="0.8"/>
+<text x="360.0" y="341" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Quadratures de Gauss</text>
+<text x="360.0" y="358" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">Legendre, Laguerre, Hermite</text>
+<text x="360.0" y="374" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">c3_quadrature.py</text>
+<text x="455" y="330.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MG</text>
+<rect x="520" y="78.0" width="200" height="64" fill="#f6e7d3" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="101" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Fonctions à intégrer</text>
+<text x="620.0" y="118" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">r_perp, z, Q20</text>
+<text x="620.0" y="134" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">o2_o3_observables.py</text>
+<text x="715" y="90.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<rect x="520" y="168.0" width="200" height="64" fill="#f6e7d3" stroke="#b03a2e" stroke-width="1.8"/>
+<text x="620.0" y="191" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Calcul des observables</text>
+<text x="620.0" y="208" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">&lt;1&gt;, &lt;r_perp&gt;, &lt;z&gt;, &lt;Q20&gt;</text>
+<text x="620.0" y="224" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">o2_o3_observables.py</text>
+<text x="715" y="180.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<text x="525" y="181.0" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">*</text>
+<rect x="520" y="258.0" width="200" height="64" fill="#f6e7d3" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="281" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Numérotation des états</text>
+<text x="620.0" y="298" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">374 états (m, n, n_z)</text>
+<text x="620.0" y="314" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">o1_nucleus.py</text>
+<text x="715" y="270.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<text x="525" y="271.0" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">*</text>
+<rect x="520" y="348.0" width="200" height="64" fill="#f6e7d3" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="371" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Vérifier S = I</text>
+<text x="620.0" y="388" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">recouvrement de la base</text>
+<text x="620.0" y="404" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">o4_overlap.py</text>
+<text x="715" y="360.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<text x="525" y="361.0" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">*</text>
+<rect x="780" y="168.0" width="200" height="64" fill="#ebe1f0" stroke="#b03a2e" stroke-width="1.8"/>
+<text x="880.0" y="191" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Courbes de convergence</text>
+<text x="880.0" y="208" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ordres 1, 2, 2, 4</text>
+<text x="880.0" y="224" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">e1_convergence.py</text>
+<text x="975" y="180.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<rect x="780" y="258.0" width="200" height="64" fill="#ebe1f0" stroke="#444444" stroke-width="0.8" stroke-dasharray="5,4"/>
+<text x="880.0" y="281" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Représentation HO</text>
+<text x="880.0" y="298" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">après le cours</text>
+<rect x="780" y="348.0" width="200" height="64" fill="#ebe1f0" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="371" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Quadrature exacte</text>
+<text x="880.0" y="388" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">Gauss-Hermite x Laguerre</text>
+<text x="880.0" y="404" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">e2_exact_quadrature.py</text>
+<text x="975" y="360.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML</text>
+<text x="785" y="361.0" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">*</text>
+<rect x="780" y="483.0" width="200" height="64" fill="#e0eedf" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="506" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Densité 3D</text>
+<text x="880.0" y="523" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">grille 32 x 32 x 64</text>
+<text x="880.0" y="539" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">v1_density3d.py</text>
+<text x="975" y="495.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MH</text>
+<text x="785" y="496.0" text-anchor="start" font-size="13" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">*</text>
+<rect x="780" y="563.0" width="200" height="64" fill="#e0eedf" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="586" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Visionneuse VTK</text>
+<text x="880.0" y="603" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">interactive</text>
+<text x="880.0" y="619" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">v2_vtk_viewer.py</text>
+<text x="975" y="575.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MH</text>
+<rect x="780" y="643.0" width="200" height="64" fill="#e0eedf" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="666" text-anchor="middle" font-size="14" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#222222">Rendu ParaView</text>
+<text x="880.0" y="683" text-anchor="middle" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">export .vti</text>
+<text x="880.0" y="699" text-anchor="middle" font-size="10" font-family="Liberation Mono, Courier New, monospace" fill="#555555">v3_export_vti.py</text>
+<text x="975" y="655.0" text-anchor="end" font-size="9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MH</text>
+<text x="20" y="495" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">* appelle les bindings</text>
+<line x1="20" y1="510" x2="55" y2="510" stroke="#b03a2e" stroke-width="1.8"/>
+<text x="62" y="514" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">chemin critique</text>
+<line x1="20" y1="530" x2="55" y2="530" stroke="#444444" stroke-width="0.8" stroke-dasharray="5,4"/>
+<text x="62" y="534" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">en attente</text>
+<text x="20" y="562" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MG  M. Glessmer</text>
+<text x="20" y="579" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">MH  M. Helluy</text>
+<text x="20" y="596" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">ML  M. Lecompagnon</text>
+</svg>

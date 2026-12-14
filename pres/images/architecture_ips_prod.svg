@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="fg" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#555555"/></marker><marker id="fr" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b03a2e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="490" fill="#ffffff"/>
+<polyline points="220,150 245.0,150 245.0,150 270,150" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="470,150 495.0,150 495.0,30 520,30" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="470,150 495.0,150 495.0,100 520,100" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="470,150 495.0,150 495.0,170 520,170" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="470,150 495.0,150 495.0,240 520,240" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="220,375 245.0,375 245.0,330 270,330" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="220,375 245.0,375 245.0,420 270,420" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="720,240 750,240 750,285 780,285" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="470,330 750,330 750,285 780,285" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#fg)"/>
+<polyline points="470,320 482,320 482,240 520,240" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fg)"/>
+<polyline points="482,240 482,170 520,170" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fg)"/>
+<polyline points="720,30 780,30" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fg)"/>
+<polyline points="750,30 750,100 780,100" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fg)"/>
+<rect x="20" y="128.0" width="200" height="44" fill="#e6e6e6" stroke="#444444" stroke-width="0.8"/>
+<text x="120.0" y="147" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">density_simulation</text>
+<text x="120.0" y="163" text-anchor="middle" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">module C++ (SWIG)</text>
+<rect x="270" y="128.0" width="200" height="44" fill="#e6e6e6" stroke="#444444" stroke-width="0.8"/>
+<text x="370.0" y="147" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">o1_nucleus</text>
+<text x="370.0" y="163" text-anchor="middle" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">seul à importer le C++</text>
+<rect x="20" y="353.0" width="200" height="44" fill="#dde8f3" stroke="#444444" stroke-width="0.8"/>
+<text x="120.0" y="380" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">c1_weighted_sum</text>
+<rect x="270" y="308.0" width="200" height="44" fill="#dde8f3" stroke="#444444" stroke-width="0.8"/>
+<text x="370.0" y="335" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">c2_newton_cotes</text>
+<rect x="270" y="398.0" width="200" height="44" fill="#dde8f3" stroke="#444444" stroke-width="0.8"/>
+<text x="370.0" y="417" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">c3_quadrature</text>
+<text x="370.0" y="433" text-anchor="middle" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">utilisé par les tests</text>
+<rect x="520" y="8.0" width="200" height="44" fill="#e0eedf" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="35" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">v1_density3d</text>
+<rect x="520" y="78.0" width="200" height="44" fill="#ebe1f0" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="97" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">e2_exact_quadrature</text>
+<text x="620.0" y="113" text-anchor="middle" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">Gauss de NumPy</text>
+<rect x="520" y="148.0" width="200" height="44" fill="#f6e7d3" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="175" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">o4_overlap</text>
+<rect x="520" y="218.0" width="200" height="44" fill="#f6e7d3" stroke="#444444" stroke-width="0.8"/>
+<text x="620.0" y="245" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">o2_o3_observables</text>
+<rect x="780" y="8.0" width="200" height="44" fill="#e0eedf" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="35" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">v2_vtk_viewer</text>
+<rect x="780" y="78.0" width="200" height="44" fill="#e0eedf" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="105" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">v3_export_vti</text>
+<rect x="780" y="263.0" width="200" height="44" fill="#ebe1f0" stroke="#444444" stroke-width="0.8"/>
+<text x="880.0" y="290" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">e1_convergence</text>
+<rect x="520" y="398" width="200" height="44" fill="#ffffff" stroke="#444444" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="620" y="417" text-anchor="middle" font-size="14" font-family="Liberation Mono, Courier New, monospace" fill="#222222">aliases</text>
+<text x="620" y="433" text-anchor="middle" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">types Function2D, Integrator2D</text>
+<line x1="780" y1="400" x2="815" y2="400" stroke="#555555" stroke-width="1.2"/>
+<text x="822" y="404" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">import</text>
+<line x1="780" y1="422" x2="815" y2="422" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="822" y="426" text-anchor="start" font-size="11" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">passé à l&#x27;exécution</text>
+<text x="780" y="448" text-anchor="start" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">(intégrateur en paramètre,</text>
+<text x="780" y="462" text-anchor="start" font-size="10" font-family="Liberation Sans, Arial, Helvetica, sans-serif" fill="#555555">tableau 3D de la densité)</text>
+</svg>
