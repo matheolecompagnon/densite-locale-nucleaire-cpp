@@ -7,3 +7,10 @@ __pycache__/
 .venv/
 docs/html
 docs/latex
+# artefacts du build pip/SWIG dans bindings/
+*.egg-info/
+bindings/density_simulation.py
+bindings/density_simulation_wrap.cpp
+# fichiers locaux
+cache.npy
+deepseek.bak
