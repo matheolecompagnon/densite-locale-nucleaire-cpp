@@ -203,7 +203,7 @@ doxygen Doxyfile
 ## Annexes
 
 ### Contribuer
-Voir [CONTRIBUTING.md](CONTRIBUTING.md). L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Licence
 Voir [LICENSE](LICENSE).
