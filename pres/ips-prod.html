@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>IPS-PROD</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" type="text/css" href="core/fonts/mono.css">
+    <link rel="stylesheet" type="text/css" href="core/css/animate.css">
+    <link rel="stylesheet" type="text/css" href="core/css/style_core.css">
+    <link rel="stylesheet" type="text/css" href="core/css/mermaid.css">
+    <link rel="stylesheet" type="text/css" href="core/css/style_ensiie.css">
+    <link rel="stylesheet" type="text/css" href="core/css/katex.css">
+    <style>
+      /* tableaux : centrés, compacts, texte centré dans les cases */
+      .remark-slide-content table {
+        margin: 0.3em auto;
+        width: auto;
+        font-size: 0.8em;
+        align-self: center;
+      }
+      .remark-slide-content th,
+      .remark-slide-content td {
+        text-align: center !important;
+        padding: 0.15em 0.7em;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+      .remark-slide-content td:first-child { text-align: left !important; }
+      /* points d'explication sous une figure */
+      .points { font-size: 0.75em; line-height: 1.35; margin-top: 0.3em; }
+      .points ul { margin: 0.2em 0; padding-left: 1.2em; }
+      .points li { margin: 0.1em 0; }
+      /* petits titres de colonne */
+      .titre-col { font-weight: bold; font-size: 0.85em; text-align: center; margin-bottom: 0.2em; }
+      .remark-slide-content img { max-width: 100%; height: auto; }
+      .zoom img { max-height: 530px; width: auto; }
+      .tests table { font-size: 0.68em; }
+      .tests td:nth-child(2) { text-align: left !important; }
+      .petit { font-size: 0.8em; }
+    </style>
+  </head>
+  <body>
+    <textarea id="source" readonly>
+class: titlepage
+
+.title[
+Intégration numérique et observables nucléaires
+]
+
+.subtitle[
+M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
+]
+
+.row[
+`$$\langle \hat X \rangle = 2\pi \int_{-\infty}^{+\infty}\!\int_0^{+\infty} X(r_\perp, z)\,\rho(r_\perp, z)\,r_\perp\,\mathrm{d}r_\perp\,\mathrm{d}z$$`
+]
+
+---
+layout: true
+class: animated fadeIn middle numbers
+
+.footnote[
+IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
+]
+
+---
+
+# Le sujet
+
+`$$\rho(\mathbf{r}) = \sum_{a,b} \rho_{ab}\,\psi_a(\mathbf{r})\,\psi_b^*(\mathbf{r}) \qquad 374 \text{ états} \quad (N = 14,\ Q = 1.3)$$`
+
+.row[
+.column.w30[
+.titre-col[Calculer]
+.block.points[
+- `$\langle \hat 1 \rangle$`, `$\langle \hat r_\perp \rangle$`, `$\langle \hat z \rangle$`, `$\langle \hat Q_{20} \rangle$`
+- recouvrement `$S_{ab} = \langle \psi_a \vert \psi_b \rangle$`
+- rectangles, trapèzes, quadratures, représentation HO
+]
+]
+.column.w30[
+.titre-col[Visualiser]
+.block.points[
+- densité 3D sur `$32 \times 32 \times 64$`
+- visionneuse VTK interactive
+- rendu ParaView
+]
+]
+.column.w30[
+.titre-col[Contraintes]
+.block.points[
+- calculs en Python + NumPy
+- bindings du projet C++ (IPS-DEV)
+- 10 min + 5 min de questions
+]
+]
+]
+
+---
+
+class: top
+# I.1 - Gestion de projet : les tâches
+
+.hcenter[
+![](images/taches_ips_prod.svg)
+]
+
+---
+
+class: top
+# I.1 - Les tâches : socle, intégration, observables
+
+.hcenter.zoom[
+![](images/taches_ips_prod_gauche.svg)
+]
+
+---
+
+class: top
+# I.1 - Les tâches : études, visualisation, soutenance
+
+.hcenter.zoom[
+![](images/taches_ips_prod_droite.svg)
+]
+
+---
+
+# I.2 - Gestion de projet : planning
+
+.hcenter[
+![](images/planning_ips_prod.svg)
+]
+
+.row[
+.column.w45[
+
+| | groupe | commits |
+|:--|:--|--:|
+| M. Glessmer | intégration | 8 |
+| M. Helluy | bindings, visualisation | 6 |
+| M. Lecompagnon | observables, études | 17 |
+
+]
+.column.w45[
+
+| | nombre |
+|:--|--:|
+| merge requests | 21 |
+| tâches | 15 |
+| tests Python | 39 |
+
+]
+]
+
+.points[
+- une tâche = un fichier = une merge request
+- signatures figées avant de coder, tests écrits avec le code
+]
+
+---
+
+# II.1 - Théorie : ce qu'on intègre
+
+`$$\psi_a(r_\perp, z) = Z(z, n_{z_a})\,R(r_\perp, m_a, n_a) \qquad \mathrm{d}^3\mathbf{r} = r_\perp\,\mathrm{d}r_\perp\,\mathrm{d}z\,\mathrm{d}\theta \qquad \int_0^{2\pi} e^{i(m_b - m_a)\theta}\,\mathrm{d}\theta = 2\pi\,\delta_{m_a m_b}$$`
+
+.row[
+.column.w50[
+`$$\langle \hat 1 \rangle = 2\pi \iint \rho\, r_\perp = \mathrm{Tr}(\rho)$$`
+
+`$$\langle \hat r_\perp \rangle = 2\pi \iint r_\perp^2\,\rho$$`
+
+`$$\langle \hat z \rangle = 2\pi \iint z\, r_\perp\,\rho$$`
+]
+.column.w50[
+`$$\langle \hat Q_{20} \rangle = 2\pi \iint \tfrac14\sqrt{\tfrac5\pi}\,(2z^2 - r_\perp^2)\, r_\perp\,\rho$$`
+
+`$$S_{ab} = 2\pi\,\delta_{m_a m_b} \iint Z_a Z_b\, R_a R_b\, r_\perp = \delta_{ab}$$`
+]
+]
+
+.points[
+- rien ne dépend de `$\theta$` : chaque intégrale triple devient `$2\pi \times$` une intégrale double en `$(r_\perp, z)$`
+- `$\langle \hat 1 \rangle$` : nombre de particules, `$\langle \hat z \rangle$` : centre, `$\langle \hat Q_{20} \rangle$` : allongé (> 0) ou aplati (< 0)
+- `$S = I$` sert de test : la base est orthonormée
+]
+
+---
+
+# II.2 - Théorie : méthodes d'intégration
+
+| méthode | poids | erreur |
+|:--|:--|:--|
+| rectangles à gauche | `$h\,(1, 1, \dots, 1, 0)$` | `$O(h)$` |
+| point milieu | `$h$` aux milieux | `$O(h^2)$` |
+| trapèzes | `$\tfrac{h}{2}\,(1, 2, \dots, 2, 1)$` | `$O(h^2)$` |
+| Simpson | `$\tfrac{h}{3}\,(1, 4, 2, \dots, 4, 1)$` | `$O(h^4)$` |
+| Gauss à `$n$` points | `$\int \omega\, g \approx \sum_i w_i\, g(x_i)$` | exacte si `$\deg g \le 2n - 1$` |
+
+.row[
+.column.w50[
+`$$x = \frac{z}{b_z} \;\Rightarrow\; Z_a Z_b = P(x)\,e^{-x^2}$$`
+.hcenter.petit[Gauss-Hermite]
+]
+.column.w50[
+`$$\eta = \frac{r_\perp^2}{b_\perp^2} \;\Rightarrow\; R_a R_b\, r_\perp\,\mathrm{d}r_\perp = \tfrac{b_\perp^2}{2}\,P(\eta)\,e^{-\eta}\,\mathrm{d}\eta$$`
+.hcenter.petit[Gauss-Laguerre]
+]
+]
+
+.points[
+- toutes les méthodes s'écrivent comme une somme pondérée : une seule fonction de base pour toutes
+- en 2D : produit des poids des deux axes
+- après changement de variable, `$S_{ab}$` = polynôme `$\times$` exponentielle : Gauss le calcule exactement
+]
+
+---
+
+class: top
+# III.1 - Implémentation : architecture
+
+.hcenter[
+![](images/architecture_ips_prod.svg)
+]
+
+.points[
+- trait plein : import réel entre fichiers ; tirets : passé à l'exécution
+- seul `o1_nucleus` importe le C++ : paramètres de la base, chemin de `rho.arma`, appel à `rho_ultimate`
+- observables et `S` n'importent pas les méthodes : on leur passe la méthode en paramètre
+- `v2` et `v3` reçoivent le tableau 3D, sans dépendre de la façon de le calculer
+]
+
+---
+
+# III.2 - Implémentation : un seul contrat
+
+```python
+Function2D   = Callable[[np.ndarray, np.ndarray], np.ndarray]   # f(rs, zs) -> (len(rs), len(zs))
+Integrator2D = Callable[[Function2D, np.ndarray, np.ndarray], float]
+```
+
+```python
+def compute_observable(op, rs, zs, integrator):
+    kernel = observable_kernel(op)
+
+    def f(xs, ys):
+        return kernel(xs, ys) * nucleus.rho(xs, ys)
+
+    return 2.0 * np.pi * integrator(f, rs, zs)
+```
+
+```python
+compute_observable("Q20", rs, zs, integrate_simpson_2d)
+compute_overlap(basis, a, b, rs, zs, integrate_trapezoid_2d)
+```
+
+.points[
+- `rho_ultimate` est appelée une seule fois par calcul, sur toute la grille
+- changer de méthode = changer un argument
+]
+
+---
+
+# IV - Tests
+
+.tests[
+
+| | ce qu'on vérifie | tests |
+|:--|:--|--:|
+| bindings, `rho_*` | tailles, 1000 `Basis` sans crash, `rho[i, j]` = `$\rho(r_i, z_j)$` sur grille non carrée | 7 |
+| somme pondérée | même résultat qu'une boucle `for`, erreur si tailles différentes | 3 |
+| Newton-Cotes | exact jusqu'au degré 0, 1, 1, 3 ; pentes 1, 2, 2, 4 ; 2D = produit de deux 1D | 7 |
+| Gauss | `$n$` points exacts jusqu'au degré `$2n - 1$` (Legendre, Laguerre, Hermite) | 4 |
+| numérotation | 374 états, triplet `$\to$` indice `$\to$` triplet, ordre de `rho.arma`, `$b_\perp, b_z$` | 5 |
+| fonctions à intégrer | chaque case comparée à la formule, points non symétriques, forme | 3 |
+| observables | `$\langle \hat 1 \rangle = \mathrm{Tr}(\rho) = 260$`, `$\langle \hat z \rangle \approx 0$`, méthodes qui se rapprochent | 3 |
+| `$S = I$` | `$S_{ab} = 0$` si `$m_a \neq m_b$`, `$\lvert S - I \rvert < 10^{-6}$`, symétrie | 3 |
+| convergence | pentes mesurées sur `$\langle \hat r_\perp \rangle$` | 2 |
+| quadrature exacte | 18 points : `$\lvert S - I \rvert < 10^{-12}$` ; 17 points : échec attendu | 2 |
+
+]
+
+.points[
+- 39 tests, tous passent ; la visualisation est validée en démo
+- grilles non carrées partout : une transposée ne passe pas inaperçue
+]
+
+---
+
+# V - Choix
+
+.row[
+.column.w30[
+.titre-col[taille de la boîte]
+
+| boîte (fm) | `$\langle \hat 1 \rangle$` |
+|:--|--:|
+| 10 x 30 | 259.985 |
+| 12 x 40 | 260.000016 |
+| `$\mathrm{Tr}(\rho)$` | 260.000024 |
+
+]
+.column.w30[
+.titre-col[finesse de la grille]
+
+| Simpson | `$\max\lvert S - I\rvert$` |
+|:--|--:|
+| 200 x 400 | 2e-6 |
+| 400 x 800 | 1.2e-7 |
+| 800 x 1600 | 7.6e-9 |
+
+]
+.column.w30[
+.titre-col[points de Gauss]
+
+| `$n$` | `$\max\lvert S - I\rvert$` |
+|:--|--:|
+| 17 | 1 |
+| 18 | 2e-14 |
+| 30 | 1e-14 |
+
+]
+]
+
+```python
+V = f(R, Z)        # avant : grilles 2D, refusées par rho_ultimate
+V = f(rs, zs)      # après : axes 1D, comme le dit le contrat
+```
+
+.points[
+- boîte `$r_\perp \le 10$`, `$\lvert z \rvert \le 15$` trop petite : on perd de la densité au bord
+- grille : erreur divisée par 16 quand on double les points (ordre 4)
+- Gauss : le plus haut degré est 34 (`$H_{17}^2$`), il faut `$n \ge 18$`
+]
+
+---
+
+# VI.1 - Résultats E : le tableau du sujet
+
+| | rectangles | trapèzes | Simpson | quad. approchée | quad. exacte | HO |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| `$\max\lvert S - I\rvert$` | 2.5e-4 | 2.5e-4 | 2.0e-6 | - | 2e-14 | N.A. |
+| `$\langle \hat r_\perp \rangle$` | 1118.11 | 1118.11 | 1118.11 | - | - | à venir |
+| `$\langle \hat z \rangle$` | -6e-4 | -6e-4 | 4e-6 | - | - | à venir |
+| `$\langle \hat Q_{20} \rangle$` | 630.72 | 630.72 | 630.78 | - | - | à venir |
+
+.points[
+- grilles 200 x 400 ; boîte `$[0,12]\times[-20,20]$` pour les observables, `$[0,15]\times[-25,25]$` pour `$S$`
+- `$\langle \hat 1 \rangle = 260$` : on retrouve le nombre de particules
+- `$\langle \hat z \rangle \approx 0$` : noyau centré ; `$\langle \hat r_\perp \rangle / 260 = 4.3$` fm
+- `$\langle \hat Q_{20} \rangle > 0$` : noyau allongé le long de `$z$`
+]
+
+---
+
+# VI.2 - Résultats E : convergence
+
+.row[
+.column.w50.hcenter[
+![](images/convergence_r.png)
+]
+.column.w50.hcenter[
+![](images/convergence_Q20.png)
+]
+]
+
+.points[
+- axes logarithmiques : une erreur en `$h^p$` donne une droite de pente `$p$`
+- `$\langle \hat r_\perp \rangle$` : pentes 1.10, 1.97, 1.99, 3.92 pour 1, 2, 2, 4 attendus
+- `$\langle \hat Q_{20} \rangle$` : rectangles = trapèzes. L'intégrande est presque nul aux bords, le terme en `$h$` disparaît
+- référence : Simpson 640 x 1280
+]
+
+---
+
+# VI.3 - Résultats E : `$S = I$`
+
+.hcenter[
+![](images/s_moins_i.png)
+]
+
+.points[
+- chaque point : une case de `$S - I$` (374 x 374), sombre = proche de 0
+- blocs sur la diagonale : `$S_{ab} = 0$` exactement dès que `$m_a \neq m_b$`
+- rayures (Simpson) : seulement les paires de même parité en `$n_z$` ; sinon l'intégrande est impair et la somme vaut 0
+- Gauss : 18 x 18 points, erreur au niveau des arrondis machine
+]
+
+---
+
+# VII - Résultats V : densité 3D avec VTK
+
+.row[
+.column.w50.hcenter[
+![](images/v2_vtk.png)
+]
+.column.w50.hcenter[
+![](images/v2_vtk_coupe.png)
+]
+]
+
+.points[
+- grille imposée : 32 x 32 x 64 points, `$x, y \in [-10, 10]$`, `$z \in [-20, 20]$` fm
+- `$\rho(x, y, z) = \rho(\sqrt{x^2 + y^2}, z)$` : un seul appel à `rho_ultimate` pour toute la grille
+- rendu volumique VTK, palette magma ; à droite la moitié `$x > 0$` est retirée pour voir l'intérieur
+- cœur dense (clair), bord qui décroît vers 0 ; un peu plus long en `$z$`, comme le dit `$\langle \hat Q_{20} \rangle > 0$`
+- visionneuse interactive (rotation, zoom, axes) : démo ; export `.vti` pour ParaView
+]
+
+---
+
+# Merci
+
+.hcenter[
+## M. Glessmer - M. Helluy - M. Lecompagnon
+]
+
+.row[
+.column.w40.hcenter[
+![](images/v2_vtk_coupe.png)
+]
+.column.w50.hcenter[
+![](images/convergence_r.png)
+]
+]
+
+    </textarea>
+
+    <script src="core/javascript/remark.js"></script>
+    <script src="core/javascript/katex.min.js"></script>
+    <script src="core/javascript/auto-render.min.js"></script>
+    <script src="core/javascript/mermaid.js"></script>
+    <script>
+    // === Remark.js initialization ===
+    var slideshow = remark.create(
+    {
+      highlightStyle: 'monokai',
+      countIncrementalSlides: false,
+      highlightLines: false
+    });
+
+    // === Mermaid.js initialization ===
+    mermaid.initialize({
+      startOnLoad: false,
+      cloneCssStyles: false,
+      flowchart:{
+        height: 50
+      }
+    });
+
+    function initMermaid(s) {
+      var diagrams = document.querySelectorAll('.mermaid');
+      var i;
+      for(i=0;i<diagrams.length;i++){
+        if(diagrams[i].offsetWidth>0){
+          mermaid.init(undefined, diagrams[i]);
+        }
+      }
+    }
+
+    slideshow.on('afterShowSlide', initMermaid);
+    initMermaid(slideshow.getSlides()[slideshow.getCurrentSlideIndex()]);
+
+    // === KaTeX ===
+    renderMathInElement(document.body,{delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], ignoredTags: ["script", "noscript", "style", "textarea", "pre"] });
+    </script>
+  </body>
+</html>

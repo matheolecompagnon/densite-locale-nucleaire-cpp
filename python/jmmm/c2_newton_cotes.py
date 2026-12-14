@@ -71,9 +71,8 @@ def integrate_left_rectangle_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     dx = _pas_regulier(xs_arr, "xs")
     dy = _pas_regulier(ys_arr, "ys")
 
-    R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
-    #vérification explicite de la forme (nb_x, nb_y) retournée par f
-    V = _evaluer_forme(f(R, Z), (nb_x, nb_y))
+    #f reçoit les deux axes 1D et renvoie la matrice (nb_x, nb_y)
+    V = _evaluer_forme(f(xs_arr, ys_arr), (nb_x, nb_y))
 
     wx = np.array([dx if i < n_x else 0.0 for i in range(nb_x)], dtype=float)
     wy = np.array([dy if j < n_y else 0.0 for j in range(nb_y)], dtype=float)
@@ -105,9 +104,8 @@ def integrate_midpoint_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     mid_x = 0.5 * (xs_arr[:-1] + xs_arr[1:])
     mid_y = 0.5 * (ys_arr[:-1] + ys_arr[1:])
 
-    R_mid, Z_mid = np.meshgrid(mid_x, mid_y, indexing="ij")
-    #vérification explicite de la forme (n_x, n_y) retournée par f sur la grille des milieux
-    V = _evaluer_forme(f(R_mid, Z_mid), (n_x, n_y))
+    #f reçoit les deux axes des milieux et renvoie la matrice (n_x, n_y)
+    V = _evaluer_forme(f(mid_x, mid_y), (n_x, n_y))
 
     wx = np.full(n_x, dx, dtype=float)
     wy = np.full(n_y, dy, dtype=float)
@@ -135,9 +133,8 @@ def integrate_trapezoid_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
     dx = _pas_regulier(xs_arr, "xs")
     dy = _pas_regulier(ys_arr, "ys")
 
-    R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
-    #vérification explicite de la forme (nb_x, nb_y) retournée par f
-    V = _evaluer_forme(f(R, Z), (nb_x, nb_y))
+    #f reçoit les deux axes 1D et renvoie la matrice (nb_x, nb_y)
+    V = _evaluer_forme(f(xs_arr, ys_arr), (nb_x, nb_y))
 
     wx = np.array(
         [dx * (0.5 if i == 0 or i == nb_x - 1 else 1.0) for i in range(nb_x)],
@@ -179,9 +176,8 @@ def integrate_simpson_2d(f, xs: np.ndarray, ys: np.ndarray) -> float:
             "Simpson exige un nombre pair d'intervalles n_x et n_y (len(xs)-1 et len(ys)-1 pairs)."
         )
 
-    R, Z = np.meshgrid(xs_arr, ys_arr, indexing="ij")
-    #vérification explicite de la forme (nb_x, nb_y) retournée par f
-    V = _evaluer_forme(f(R, Z), (nb_x, nb_y))
+    #f reçoit les deux axes 1D et renvoie la matrice (nb_x, nb_y)
+    V = _evaluer_forme(f(xs_arr, ys_arr), (nb_x, nb_y))
 
     def _poids_simpson_1d(nb_pts: int, pas: float) -> np.ndarray:
         coeffs = []
