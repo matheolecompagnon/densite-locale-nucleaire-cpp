@@ -26,7 +26,7 @@ Un fichier par tâche, dont le nom commence par l'identifiant de la tâche.
 | `o2_o3_observables.py` | noyaux et calcul des observables | O2, O3 |
 | `o4_overlap.py` | recouvrement S_ab et orthonormalité | O4 |
 | `e1_convergence.py` | ordres de convergence | E1 |
-| `e2_exact_quadrature.py` | S_ab par quadrature exacte (Gauss-Hermite x Gauss-Laguerre) | E2 |
+| `e2_exact_quadrature.py` | quadrature exacte terme à terme : S_ab et observables (Gauss-Hermite en z ; en r, Gauss-Laguerre en eta pour s pair, Gauss-Hermite en u=r/b replié sur R pour r_perp) | E2 |
 | `c4_ho.py` | représentation HO : matrice X_ab et Tr(X rho) | C4 |
 | `v1_density3d.py` | densité sur une grille 3D | V1 |
 | `v2_vtk_viewer.py` | affichage VTK | V2 |
