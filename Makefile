@@ -25,7 +25,7 @@ PY_NUMPY_INCLUDE := $(shell $(PYTHON) -c "import numpy; print(numpy.get_include(
 # ---------- Projet ----------
 main_exec    := model
 lib_files    := basis poly simulation bench
-test_headers := $(wildcard tests/test_*.h)
+test_headers := $(wildcard tests/cpp/test_*.h)
 
 # ---------- Options de compilation ----------
 COMMON   := -std=c++17 -Wall -Wextra -Werror -Iinclude
