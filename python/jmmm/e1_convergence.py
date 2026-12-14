@@ -86,14 +86,15 @@ def plot_convergence(op: str, sizes: list[tuple[int, int]], path: str) -> None:
     import matplotlib.pyplot as plt  # seulement ici : les tests n'en ont pas besoin
 
     methodes = [
-        ("rectangles à gauche", newton_cotes.integrate_left_rectangle_2d),
-        ("point milieu", newton_cotes.integrate_midpoint_2d),
-        ("trapèzes", newton_cotes.integrate_trapezoid_2d),
-        ("Simpson", newton_cotes.integrate_simpson_2d),
+        ("rectangles à gauche", newton_cotes.integrate_left_rectangle_2d, "o-"),
+        ("point milieu", newton_cotes.integrate_midpoint_2d, "s-"),
+        ("trapèzes", newton_cotes.integrate_trapezoid_2d, "x--"),
+        ("Simpson", newton_cotes.integrate_simpson_2d, "^-"),
     ]
-    for nom, integ in methodes:
+    # styles différents : pour Q20, gauche et trapèzes tombent l'une sur l'autre
+    for nom, integ, style in methodes:
         t = convergence_table(op, integ, sizes)
-        plt.loglog(t[:, 2], t[:, 4], "o-", label=f"{nom} (pente {slope(t):.2f})")
+        plt.loglog(t[:, 2], t[:, 4], style, label=f"{nom} (pente {slope(t):.2f})")
 
     plt.xlabel("pas en r (fm)")
     plt.ylabel(f"|<{op}> - référence|")
