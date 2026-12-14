@@ -32,7 +32,6 @@
       /* petits titres de colonne */
       .titre-col { font-weight: bold; font-size: 0.85em; text-align: center; margin-bottom: 0.2em; }
       .remark-slide-content img { max-width: 100%; height: auto; }
-      .zoom img { max-height: 530px; width: auto; }
       .tests table { font-size: 0.68em; }
       .tests td:nth-child(2) { text-align: left !important; }
       .petit { font-size: 0.8em; }
@@ -97,63 +96,24 @@ IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
 
 ---
 
-class: top
-# I.1 - Gestion de projet : les tâches
-
-.hcenter[
-![](images/taches_ips_prod.svg)
-]
-
----
-
-class: top
-# I.1 - Les tâches : socle, intégration, observables
-
-.hcenter.zoom[
-![](images/taches_ips_prod_gauche.svg)
-]
-
----
-
-class: top
-# I.1 - Les tâches : études, visualisation, soutenance
-
-.hcenter.zoom[
-![](images/taches_ips_prod_droite.svg)
-]
-
----
-
-# I.2 - Gestion de projet : planning
-
-.hcenter[
-![](images/planning_ips_prod.svg)
-]
+# I - Le système étudié : un noyau déformé en base HO
 
 .row[
-.column.w45[
+.column.w55[
+`$$\psi_{m,n,n_z}(r_\perp,\theta,z) = \frac{e^{im\theta}}{\sqrt{2\pi}}\; R_{n}^{|m|}\!\left(\frac{r_\perp}{b_\perp}\right) Z_{n_z}\!\left(\frac{z}{b_z}\right)$$`
 
-| | groupe | commits |
-|:--|:--|--:|
-| M. Glessmer | intégration | 8 |
-| M. Helluy | bindings, visualisation | 6 |
-| M. Lecompagnon | observables, études | 17 |
-
+`$$\rho(\mathbf{r}) = \sum_{a,b} \rho_{ab}\,\psi_a(\mathbf{r})\,\psi_b^*(\mathbf{r}) \qquad \rho_{ab} : 374 \times 374 \text{ (fichier rho.arma)}$$`
 ]
-.column.w45[
-
-| | nombre |
-|:--|--:|
-| merge requests | 21 |
-| tâches | 15 |
-| tests Python | 39 |
-
+.column.w45.hcenter[
+![](images/density_naif_2D.png)
 ]
 ]
 
 .points[
-- une tâche = un fichier = une merge request
-- signatures figées avant de coder, tests écrits avec le code
+- oscillateur harmonique **déformé** : `$b_\perp = 1.936$ fm`, `$b_z = 2.830$ fm` (`$b_z/b_\perp \approx 1.46$`, déformation `$Q = 1.3$`) : le noyau est allongé selon `$z$`
+- troncature `$N = 14$` : `$|m| + 2n \le 13$`, `$n_z \le 17$` → **374 états** ; la matrice densité `$374 \times 374$` est fournie
+- symétrie de révolution autour de `$z$` : `$m$` est conservé → `$S$` et `$\rho$` sont diagonales par blocs en `$m$`
+- la coupe 2D (notre calcul C++) montre le cœur dense et l'allongement en `$z$` ; `$\langle \hat 1 \rangle = \mathrm{Tr}(\rho) \approx 260$` neutrons
 ]
 
 ---
@@ -214,23 +174,49 @@ class: top
 
 ---
 
-class: top
-# III.1 - Implémentation : architecture
+# II.3 - Théorie : quadrature exacte (poids x polynôme)
 
-.hcenter[
-![](images/architecture_ips_prod.svg)
-]
+`$$x = \frac{z}{b_z} : \quad \int Z_a Z_b\, z^p\,\mathrm{d}z = b_z \int_{-\infty}^{+\infty} e^{-x^2}\, \underbrace{H_{n_{z_a}}(x)\,H_{n_{z_b}}(x)\,(b_z x)^p}_{P(x)\ \text{polynôme}}\,\mathrm{d}x$$`
+
+`$$\eta = \frac{r_\perp^2}{b_\perp^2} : \quad \int_0^{+\infty} R_a R_b\, r_\perp^{s}\, r_\perp\,\mathrm{d}r_\perp = \frac{b_\perp^2}{2} \int_0^{+\infty} e^{-\eta}\, P(\eta)\,\mathrm{d}\eta \qquad (s\ \text{pair})$$`
+
+`$$\text{Gauss : } \int \omega(x)\, g(x)\,\mathrm{d}x \approx \sum_{i=1}^{n} w_i\, g(x_i) \qquad \text{exacte si } \deg g \le 2n-1$$`
 
 .points[
-- trait plein : import réel entre fichiers ; tirets : passé à l'exécution
-- seul `o1_nucleus` importe le C++ : paramètres de la base, chemin de `rho.arma`, appel à `rho_ultimate`
-- observables et `S` n'importent pas les méthodes : on leur passe la méthode en paramètre
-- `v2` et `v3` reçoivent le tableau 3D, sans dépendre de la façon de le calculer
+- après changement de variable, l'intégrande est toujours **poids exponentiel x polynôme** : Gauss-Hermite en `$z$` (poids `$e^{-x^2}$`), Gauss-Laguerre en `$r_\perp$` (poids `$e^{-\eta}$`)
+- degré max en `$z$` : `$H_{17}^2$` → degré 34, il faut `$n \ge 18$` noeuds ; à `$n = 20$` (degré 39) tout est exact à la précision machine
+- piège à `$n = 17$` : les noeuds de Gauss-Hermite sont les zéros de `$H_{17}$` → `$S_{aa} = 0$` au lieu de 1 pour `$n_z = 17$` ; erreur = 1
 ]
 
 ---
 
-# III.2 - Implémentation : un seul contrat
+# II.4 - Théorie : le cas `$r_\perp$` (`$\sqrt{\eta}$` n'est pas un polynôme)
+
+.row[
+.column.w50[
+.titre-col[En `$\eta = r_\perp^2/b_\perp^2$` (Laguerre)]
+
+`$$\int_0^{+\infty} e^{-\eta}\, P(\eta)\, \sqrt{\eta}\,\mathrm{d}\eta$$`
+
+l'opérateur `$r_\perp$` apporte `$\sqrt{\eta}$` : **jamais exact** en Gauss-Laguerre
+]
+.column.w50[
+.titre-col[En `$u = r_\perp/b_\perp$` (Hermite)]
+
+`$$\int_0^{+\infty} R_a R_b\, r_\perp^2\,\mathrm{d}r_\perp = b_\perp^3 \int_0^{+\infty} e^{-u^2}\, \underbrace{u^{2|m|+2}\, L_{n_a}(u^2)\, L_{n_b}(u^2)}_{\text{polynôme pair en } u}\,\mathrm{d}u$$`
+]
+]
+
+`$$= \frac{b_\perp^3}{2} \int_{-\infty}^{+\infty} e^{-u^2}\, \tilde g(u)\,\mathrm{d}u$$` : repli de `$\mathbb{R}_+$` sur `$\mathbb{R}$` (intégrande paire, facteur `$1/2$`) → **Gauss-Hermite exact**
+
+.points[
+- en `$u$`, le noyau `$r_\perp$` redevient polynomial : degré max `$2|m| + 2 + 2n_a + 2n_b \le 28$` → exact dès `$n \ge 15$` noeuds
+- résultat : `$\langle \hat r_\perp \rangle = 1118.1149$` exact à 20 noeuds (1118.05 avec la quadrature approchée)
+]
+
+---
+
+# III - Implémentation : un seul contrat
 
 ```python
 Function2D   = Callable[[np.ndarray, np.ndarray], np.ndarray]   # f(rs, zs) -> (len(rs), len(zs))
@@ -255,6 +241,7 @@ compute_overlap(basis, a, b, rs, zs, integrate_trapezoid_2d)
 .points[
 - `rho_ultimate` est appelée une seule fois par calcul, sur toute la grille
 - changer de méthode = changer un argument
+- un seul fichier (`o1_nucleus`) importe le C++ : paramètres de la base, `rho.arma`, appel à `rho_ultimate`
 ]
 
 ---
@@ -265,21 +252,22 @@ compute_overlap(basis, a, b, rs, zs, integrate_trapezoid_2d)
 
 | | ce qu'on vérifie | tests |
 |:--|:--|--:|
-| bindings, `rho_*` | tailles, 1000 `Basis` sans crash, `rho[i, j]` = `$\rho(r_i, z_j)$` sur grille non carrée | 7 |
+| bindings, `rho_*` | tailles, 1000 `Basis` sans crash, `rho[i, j]` = `$\rho(r_i, z_j)$` sur grille non carrée, mauvais type rejeté | 7 |
 | somme pondérée | même résultat qu'une boucle `for`, erreur si tailles différentes | 3 |
 | Newton-Cotes | exact jusqu'au degré 0, 1, 1, 3 ; pentes 1, 2, 2, 4 ; 2D = produit de deux 1D | 7 |
 | Gauss | `$n$` points exacts jusqu'au degré `$2n - 1$` (Legendre, Laguerre, Hermite) | 4 |
 | numérotation | 374 états, triplet `$\to$` indice `$\to$` triplet, ordre de `rho.arma`, `$b_\perp, b_z$` | 5 |
-| fonctions à intégrer | chaque case comparée à la formule, points non symétriques, forme | 3 |
-| observables | `$\langle \hat 1 \rangle = \mathrm{Tr}(\rho) = 260$`, `$\langle \hat z \rangle \approx 0$`, méthodes qui se rapprochent | 3 |
-| `$S = I$` | `$S_{ab} = 0$` si `$m_a \neq m_b$`, `$\lvert S - I \rvert < 10^{-6}$`, symétrie | 3 |
+| noyaux et observables | chaque case comparée à la formule, `$\langle \hat 1 \rangle = \mathrm{Tr}(\rho) = 260$`, `$\langle \hat z \rangle \approx 0$`, méthodes d'accord, `$Q_{20} > 0$` | 11 |
+| `$S = I$` (intégration) | `$S_{ab} = 0$` si `$m_a \neq m_b$`, `$\lvert S - I \rvert < 10^{-6}$`, symétrie | 3 |
 | convergence | pentes mesurées sur `$\langle \hat r_\perp \rangle$` | 2 |
-| quadrature exacte | 18 points : `$\lvert S - I \rvert < 10^{-12}$` ; 17 points : échec attendu | 2 |
+| quadrature exacte | identité à la précision machine (20 pts), échec à 17 pts, `$\langle \hat r_\perp \rangle$` exact, moment radial analytique | 14 |
+| représentation HO | `$X_{ab}$` vs quadrature exacte, `$\mathrm{Tr}(X\rho)$`, orthonormalité | 10 |
+| visualisation | forme 3D, symétrie cylindrique, cohérence avec `rho` 2D, relecture `.vti`, coupe | 6 |
 
 ]
 
 .points[
-- 39 tests, tous passent ; la visualisation est validée en démo
+- 72 tests, tous passent ; la visionneuse VTK est validée en démo
 - grilles non carrées partout : une transposée ne passe pas inaperçue
 ]
 
