@@ -147,7 +147,7 @@ class TestExactObservables(unittest.TestCase):
 
     def test_observables_match_simpson(self):
         """<r>, <z>, <Q20> exacts (n=20, n=100 pour r) cohérents avec Simpson 2D"""
-        for op, n, delta in (("r", 100, 2e-2), ("z", 20, 2e-3), ("Q20", 20, 2e-3)):
+        for op, n, delta in (("r", 20, 2e-3), ("z", 20, 2e-3), ("Q20", 20, 2e-3)):
             exact = exact_quadrature.observable_quadrature(self.basis, op, self.rho, n)
             simpson = observables.compute_observable(op, self.rs, self.zs,
                                                      newton_cotes.integrate_simpson_2d)
@@ -159,6 +159,26 @@ class TestExactObservables(unittest.TestCase):
         exact = exact_quadrature.observable_quadrature(self.basis, "Q20", self.rho, 20)
         approx = exact_quadrature.observable_quadrature(self.basis, "Q20", self.rho, 10)
         self.assertGreater(abs(approx - exact), 1.0)
+
+    def test_r_perp_exact_at_20(self):
+        """<r_perp> exact à n=20 (Gauss-Hermite en r, repli pair) : stable à n=30"""
+        v20 = exact_quadrature.observable_quadrature(self.basis, "r", self.rho, 20)
+        v30 = exact_quadrature.observable_quadrature(self.basis, "r", self.rho, 30)
+        self.assertAlmostEqual(v20, v30, delta=1e-9)
+
+    def test_r_moment_analytic(self):
+        """X_00(r) = b_perp sqrt(pi)/2 analytique, retrouvée à 1e-12 dès n=15
+        (moment radial en u = r/b_perp par Gauss-Hermite, repli [0,inf) -> R)"""
+        expected = nucleus.BR * np.sqrt(np.pi) / 2.0
+        for n in (15, 20):
+            v = exact_quadrature.matrix_element_exact(self.basis, 0, 0, "r", n)
+            self.assertAlmostEqual(v, expected, delta=1e-12, msg=f"n={n}: {v} vs {expected}")
+
+    def test_r_approx_not_exact(self):
+        """à n=14 (< 15 requis pour r_perp), la quadrature n'est qu'approchée"""
+        exact = exact_quadrature.observable_quadrature(self.basis, "r", self.rho, 20)
+        approx = exact_quadrature.observable_quadrature(self.basis, "r", self.rho, 14)
+        self.assertGreater(abs(approx - exact), 1e-2)
 
 
 if __name__ == "__main__":

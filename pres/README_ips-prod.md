@@ -120,9 +120,9 @@ Le code : "On a dû corriger une incohérence : les méthodes d'intégration pas
 
 "C'est le tableau demandé dans le sujet, rempli avec nos valeurs." On a ajouté une colonne Simpson.
 
-- Ligne S : plus la méthode est d'ordre élevé, plus S est proche de l'identité. La quadrature exacte arrive à 2e-14, la précision de l'ordinateur.
-- Lignes observables : les méthodes donnent les mêmes chiffres, Simpson est la plus précise.
-- Ce qui reste (les tirets) : la quadrature approchée, la quadrature exacte des observables, et la représentation HO qui attend le cours. Le dire franchement.
+- Ligne S : plus la méthode est d'ordre élevé, plus S est proche de l'identité. La quadrature exacte arrive à 2.7e-14, la précision de l'ordinateur. À 14 noeuds, H_14 s'annule sur tous les noeuds de Gauss donc S_aa = 0 pour n_z >= 14 : la quadrature approchée montre une erreur de 1, c'est le piège du "trop peu de noeuds".
+- Lignes observables : toutes les méthodes donnent les mêmes chiffres à 4 décimales (1118.11, ~0, 630.78). La quadrature exacte à 20 noeuds est exacte à la précision machine, y compris pour <r_perp>.
+- Le point subtil, <r_perp> : en eta = r_perp^2/b_perp^2, le noyau r_perp donne un facteur sqrt(eta), non polynomial, jamais exact en Gauss-Laguerre. En u = r_perp/b_perp, le noyau est polynomial et l'intégrande est paire : on replie [0, +inf) sur R (facteur 1/2) et Gauss-Hermite rend le calcul exact à 20 noeuds (1118.1149).
 - Physique : 260 particules, noyau centré (<z> à peu près 0), une particule est en moyenne à 4.3 fm de l'axe, et Q20 positif veut dire que le noyau est allongé le long de z, comme un ballon de rugby.
 
 ## 14. Résultats E : convergence

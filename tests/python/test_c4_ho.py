@@ -123,9 +123,9 @@ class TestHoObservable(unittest.TestCase):
 
     def test_observable_subblock_vs_exact(self):
         """Tr(X rho) sur le sous-bloc = somme des X_ab rho_ab exacts.
-        z et Q20 sont polynomiaux : exacts à n=20. r_perp = b sqrt(eta)
-        ne l'est pas : la quadrature exacte converge lentement (n=100, delta large)."""
-        for op, n, delta in (("z", 20, 2e-2), ("Q20", 20, 2e-2), ("r", 100, 0.1)):
+        z, Q20 et r_perp sont exacts à n=20 (r_perp : moment radial par
+        Gauss-Hermite en u = r/b, repli pair)."""
+        for op, n, delta in (("z", 20, 2e-2), ("Q20", 20, 2e-2), ("r", 20, 2e-2)):
             ho_val = ho.observable_ho(self.basis, op, self.rho, self.rs, self.zs,
                                       newton_cotes.integrate_simpson_2d,
                                       indices=self.indices)
