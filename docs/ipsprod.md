@@ -41,4 +41,4 @@ python3 tests/python/test_bindings.py
 python3 tests/python/test_c1_weighted_sum.py
 ```
 
-Les tests encore à écrire sont marqués `skipTest`.
+Tous les modules ont leur fichier de tests (plus de `skipTest`).
