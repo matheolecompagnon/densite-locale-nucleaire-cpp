@@ -65,9 +65,9 @@ Les arguments du programme se passent avec la variable `ARGS="..."`.
 | `make run-release` | Compile et lance la version release |
 | `make test` | Génère, compile et lance les tests CxxTest |
 | `make perf ARGS=fabulous` | Profile l'algorithme `fabulous` avec l'outil perf |
-| `make python` | Compile le module Python |
+| `make python` | Compile le wrapper Python historique (`build/simulation_cpp.so`) |
+| `make bindings` | Installe les bindings SWIG `density_simulation` via `pip install ./bindings` (chaîne pip + setuptools du sujet IPS-PROD) |
 | `make generate` | Lance le script de génération |
-| `make py-test` | Lance les tests Python (pytest) |
 | `make clean` | Supprime `bin/` et le module Python compilé |
 
 *Note : `make clean` conserve les exécutables de `build/`. Les objets sont compilés par mode (`bin/basis-debug.o`, `bin/basis-release.o`, etc.), donc passer d'un mode à l'autre ne nécessite pas de nettoyage.*
@@ -77,13 +77,11 @@ Les arguments du programme se passent avec la variable `ARGS="..."`.
 ```text
 .
 ├── Makefile
-├── rho.arma        # Matrice rho du projet
-├── test_wrapper.py # Test du wrapper
 ├── include/        # Headers C++ (.hpp / .h)
 ├── src/            # Sources C++ (main, basis, poly, simulation, bench, wrapper)
 ├── bindings/       # Code des bindings Python
 ├── python/         # Package Python (contient le module compilé dans python/ipsdev/)
-├── tests/          # Tests CxxTest (test_*.h) et tests Python dans tests/python
+├── tests/          # Tests CxxTest dans tests/cpp/ et tests Python dans tests/python/
 ├── data/           # Contient rho.arma
 ├── docs/           # Configuration et sortie Doxygen
 ├── bin/            # Objets, dépendances (.d) et exécutable de test (généré)
@@ -92,21 +90,41 @@ Les arguments du programme se passent avec la variable `ARGS="..."`.
 
 ## Tests
 
-Les tests sont écrits avec CxxTest dans `tests/`. Pour ajouter une suite de tests, il suffit de créer un fichier nommé `tests/test_xxx.h` ; il sera automatiquement détecté et doit être ajouté à la variable `test_headers` du Makefile. Exécuter avec :
+Les tests sont écrits avec CxxTest dans `tests/cpp/`. Pour ajouter une suite de tests, il suffit de créer un fichier nommé `tests/cpp/test_xxx.h` ; il est automatiquement détecté par le Makefile. Exécuter avec :
 ```sh
 make test
 ```
 
-## Wrapper python
+Les tests Python (un fichier `tests/python/test_<module>.py` par module du paquet `jmmm`) se lancent depuis la racine du dépôt avec l'interpréteur qui a les bindings installés (`make bindings`) :
+```sh
+.venv/bin/python tests/python/test_bindings.py
+.venv/bin/python tests/python/test_c2_newton_cotes.py
+# etc.
+```
 
-Pour compiler le wrapper python :
+## Bindings Python (SWIG) — chaîne pip + setuptools
+
+C'est le module utilisé par le paquet `python/jmmm` (seul `o1_nucleus.py` l'importe) :
+
+```sh
+make bindings        # = pip install ./bindings
+```
+
+Le module installé s'appelle **`density_simulation`** : classe `Basis`, fonctions `rho_*`, `arma_load_mat`. Les fonctions `rho_*` lisent `data/rho.arma` en chemin relatif : lancer les calculs depuis la racine du dépôt.
+
+```python
+import density_simulation as ds
+basis = ds.Basis(1.935801664793151, 2.829683956491218, 14, 1.3)  # 374 états
+```
+
+## Wrapper python historique (Python.h)
 
 ```sh
 make python
 ```
-Le module compilé est automatiquement placé dans `build/`.
+Le module compilé (`simulation_cpp`) est placé dans `build/`.
 
-### Fonctions exposées (Module `ipsdev` et avancé `simulation_cpp`)
+### Fonctions exposées (`simulation_cpp`)
 En plus des exécutables natifs, le projet propose un module Python natif nommé `simulation_cpp` permettant d'appeler directement les cœurs de calcul optimisés depuis des scripts d'analyse ou de visualisation. Les enveloppes de liaison gèrent la conversion zéro-copie de `numpy.ndarray` vers `arma::vec` et inversement.
 
 Toutes les versions ne sont pas exposées, mais le module expose principalement :
@@ -185,7 +203,7 @@ doxygen Doxyfile
 ## Annexes
 
 ### Contribuer
-Voir [CONTRIBUTING.md](CONTRIBUTING.md). L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Licence
 Voir [LICENSE](LICENSE).
