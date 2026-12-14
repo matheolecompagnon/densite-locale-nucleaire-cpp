@@ -36,6 +36,8 @@
       .tests table { font-size: 0.68em; }
       .tests td:nth-child(2) { text-align: left !important; }
       .petit { font-size: 0.8em; }
+      /* formules display dans une colonne : assez petites pour tenir dans la colonne */
+      .small-math .katex-display { font-size: 0.78em; margin: 0.4em 0; }
     </style>
   </head>
   <body>
@@ -261,14 +263,14 @@ class: top
 # III.4 - Théorie : le cas `$r_\perp$` (`$\sqrt{\eta}$` n'est pas un polynôme)
 
 .row[
-.column.w50[
+.column.w50.small-math[
 .titre-col[En `$\eta = r_\perp^2/b_\perp^2$` (Laguerre)]
 
 `$$\int_0^{+\infty} e^{-\eta}\, P(\eta)\, \sqrt{\eta}\,\mathrm{d}\eta$$`
 
 l'opérateur `$r_\perp$` apporte `$\sqrt{\eta}$` : **jamais exact** en Gauss-Laguerre
 ]
-.column.w50[
+.column.w50.small-math[
 .titre-col[En `$u = r_\perp/b_\perp$` (Hermite)]
 
 `$$\int_0^{+\infty} R_a R_b\, r_\perp^2\,\mathrm{d}r_\perp = b_\perp^3 \int_0^{+\infty} e^{-u^2}\, \underbrace{u^{2|m|+2}\, L_{n_a}(u^2)\, L_{n_b}(u^2)}_{\text{polynôme pair en } u}\,\mathrm{d}u$$`
