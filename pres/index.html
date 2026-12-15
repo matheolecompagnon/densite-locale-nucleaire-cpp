@@ -253,7 +253,7 @@ matrice `$\rho_{ab}$` : 374 x 374, fournie par le sujet (`rho.arma`)
 `$$\text{Gauss : } \int \omega(x)\, g(x)\,\mathrm{d}x \approx \sum_{i=1}^{n} w_i\, g(x_i) \qquad \text{exacte si } \deg g \le 2n-1$$`
 
 .points[
-- après changement de variable, l'intégrande est toujours **poids exponentiel x polynôme** : Gauss-Hermite en `$z$` (poids `$e^{-x^2}$`), Gauss-Laguerre en `$r_\perp$` (poids `$e^{-\eta}$`)
+- après changement de variable, l'intégrande est toujours **poids exponentiel x polynôme** : Gauss-Hermite en `$z$` (poids `$e^{-x^2}$`) ; en `$r_\perp$`, Gauss-Laguerre en `$\eta$` (poids `$e^{-\eta}$`) pour les moments pairs (`$s$` pair), et pour `$r_\perp$` lui-même (`$s = 1$`) la variable `$u = r_\perp/b_\perp$` (slide III.4)
 - degré max en `$z$` : `$H_{17}^2$` → degré 34, il faut `$n \ge 18$` noeuds ; à `$n = 20$` (degré 39) tout est exact à la précision machine
 - piège à `$n = 17$` : les noeuds de Gauss-Hermite sont les zéros de `$H_{17}$` → `$S_{aa} = 0$` au lieu de 1 pour `$n_z = 17$` ; erreur = 1
 ]
