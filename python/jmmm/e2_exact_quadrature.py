@@ -26,10 +26,11 @@
          Dans la base du projet (n_z <= 17, |m| + 2n <= 13) :
          n_points = 20 rend S_ab, <z>, <Q20> et <r_perp> exacts (machine).
 
-         Ce module ne construit aucune matrice X_ab : les quadratures servent
-         directement aux observables (somme pondérée sur les couples), et
-         accessoirement à calculer X_ab pour la représentation HO (c4_ho),
-         via matrix_element_exact.
+         Ce module ne construit aucune matrice X_ab : les observables sont
+         calculés directement comme sommes pondérées sur les couples (a, b)
+         (observable_quadrature). La matrice X_ab de la représentation HO
+         est construite dans c4_ho (matrix_element_exact) à partir des
+         moments 1D publics z_moment / r_moment exposés ici.
 @date 2026-12-02
 @copyright Copyright (c) 2026
 """
@@ -121,48 +122,25 @@ def _r_moment(basis: "nucleus.ds.Basis", m: int, n_a: int, n_b: int, s: int,
                  * quadrature_1d(_poly_r_eta(basis, m, n_a, n_b, s), eta, weta))
 
 
-def matrix_element_exact(basis: "nucleus.ds.Basis", a: int, b: int, op: str,
-                         n_points: int) -> float:
-    """! @brief X_(a b) = <psi_a | X | psi_b> par quadrature exacte (sert au calcul
-             de la matrice X_ab pour la représentation HO, voir c4_ho).
-    @param basis base du binding
-    @param a indice linéaire du premier état
-    @param b indice linéaire du second état
-    @param op une de {"1", "r", "z", "Q20"}
-    @param n_points nombre de noeuds par axe
-    @return float X_(a b)
-    @post X_(a b) = 0 si m_a != m_b ; exact (machine) pour n_points >= 20
-          pour tous les opérateurs, y compris "r" (moment radial en u = r/b_perp
-          par Gauss-Hermite, repli pair)
-    @details X_(a b) = 2 pi delta_(m_a, m_b) int int psi_a X psi_b r dr dz,
-             factorisé en un moment z et un moment r (moments 1D par quadrature_1d) ;
-             pour Q20 = (1/4)sqrt(5/pi)(2 z^2 - r_perp^2), linéarité :
-             X_(a b) = 2 pi (1/4)sqrt(5/pi) [2 Z(nza,nzb,2) R(m,na,nb,0)
-                                               - Z(nza,nzb,0) R(m,na,nb,2)]
+def z_moment(basis: "nucleus.ds.Basis", nz_a: int, nz_b: int, p: int,
+             n_points: int) -> float:
+    """! @brief int Z(z, nz_a) Z(z, nz_b) z^p dz par quadrature exacte
+             (Gauss-Hermite en x = z/b_z, poids e^-x^2).
+    @details wrapper public de _z_moment ; sert à c4_ho pour X_ab.
     """
-    if op not in ("1", "r", "z", "Q20"):
-        raise ValueError(f"opérateur inconnu : {op!r} (attendu : '1', 'r', 'z' ou 'Q20')")
+    x, wx, _, _ = _gauss_weights(n_points)
+    return _z_moment(basis, nz_a, nz_b, p, x, wx)
 
-    m_a, n_a, nz_a = nucleus.index_to_triplet(basis, a)
-    m_b, n_b, nz_b = nucleus.index_to_triplet(basis, b)
 
-    # l'intégrale sur theta donne 2 pi si m_a == m_b, et 0 sinon
-    if m_a != m_b:
-        return 0.0
-
+def r_moment(basis: "nucleus.ds.Basis", m: int, n_a: int, n_b: int, s: int,
+             n_points: int) -> float:
+    """! @brief int_0^inf R(r, m, n_a) R(r, m, n_b) r_perp^s r dr par quadrature
+             exacte (voir _r_moment : Laguerre en eta si s pair, Hermite en
+             u = r/b_perp replié si s impair).
+    @details wrapper public de _r_moment ; sert à c4_ho pour X_ab.
+    """
     x, wx, eta, weta = _gauss_weights(n_points)
-
-    if op == "Q20":
-        zz = _z_moment(basis, nz_a, nz_b, 2, x, wx)
-        z0 = _z_moment(basis, nz_a, nz_b, 0, x, wx)
-        r0 = _r_moment(basis, m_a, n_a, n_b, 0, x, wx, eta, weta)
-        r2 = _r_moment(basis, m_a, n_a, n_b, 2, x, wx, eta, weta)
-        return float(2.0 * np.pi * _Q20 * (2.0 * zz * r0 - z0 * r2))
-
-    p_z, s_r = _OP_POWERS[op]
-    return float(2.0 * np.pi
-                 * _z_moment(basis, nz_a, nz_b, p_z, x, wx)
-                 * _r_moment(basis, m_a, n_a, n_b, s_r, x, wx, eta, weta))
+    return _r_moment(basis, m, n_a, n_b, s, x, wx, eta, weta)
 
 
 def compute_overlap_exact(basis: "nucleus.ds.Basis", a: int, b: int, n_points: int) -> float:
@@ -176,8 +154,16 @@ def compute_overlap_exact(basis: "nucleus.ds.Basis", a: int, b: int, n_points: i
     @details dans la base du projet (n_z <= 17, |m| + 2n <= 13), n_points = 18 suffit :
              en z, H_nza H_nzb est de degré nz_a + nz_b <= 34 -> 18 points ;
              en r, eta^|m| L_na L_nb est de degré |m| + n_a + n_b <= 13 -> 8 points.
+             S_(a b) = 2 pi delta_(m_a m_b) Z(nz_a, nz_b, 0) R(m, n_a, n_b, 0) :
+             produit de deux moments 1D, aucune matrice construite.
     """
-    return matrix_element_exact(basis, a, b, "1", n_points)
+    m_a, n_a, nz_a = nucleus.index_to_triplet(basis, a)
+    m_b, n_b, nz_b = nucleus.index_to_triplet(basis, b)
+    if m_a != m_b:
+        return 0.0
+    return float(2.0 * np.pi
+                 * z_moment(basis, nz_a, nz_b, 0, n_points)
+                 * r_moment(basis, m_a, n_a, n_b, 0, n_points))
 
 
 def observable_quadrature(basis: "nucleus.ds.Basis", op: str, rho: np.ndarray,

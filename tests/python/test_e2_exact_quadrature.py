@@ -58,72 +58,6 @@ class TestExactQuadrature(unittest.TestCase):
                                0.0, delta=1e-12)
 
 
-class TestExactMatrixElements(unittest.TestCase):
-    """matrix_element_exact pour op dans {1, r, z, Q20}, comparé à l'intégration
-    2D directe de psi_a X psi_b r sur une grande boîte (Simpson)."""
-
-    @classmethod
-    def setUpClass(cls):
-        os.chdir(ROOT)
-        cls.basis = nucleus.load_basis()
-        cls.rs = np.linspace(0.0, 15.0, 101)    # 100 intervalles (pair)
-        cls.zs = np.linspace(-25.0, 25.0, 201)  # 200 intervalles (pair)
-
-    def element_numerique(self, a, b, op):
-        # X_ab = 2 pi int int psi_a X psi_b r dr dz, psi = R x Z (m_a = m_b)
-        ma, na, nza = nucleus.index_to_triplet(self.basis, a)
-        mb, nb, nzb = nucleus.index_to_triplet(self.basis, b)
-        if ma != mb:
-            return 0.0
-        kernels = {
-            "1":   lambda R, Z: R,
-            "r":   lambda R, Z: R * R,
-            "z":   lambda R, Z: Z * R,
-            "Q20": lambda R, Z: 0.25 * np.sqrt(5.0 / np.pi) * (2 * Z**2 - R**2) * R,
-        }
-        ker = kernels[op]
-
-        def f(xs, ys):
-            R = np.asarray(self.basis.rPart(xs, ma, na))
-            Z = np.asarray(self.basis.zPart(ys, nza))
-            Ra = np.outer(R, Z)  # psi_a
-            Rb = np.asarray(self.basis.rPart(xs, mb, nb))
-            Zb = np.asarray(self.basis.zPart(ys, nzb))
-            R, Z = np.meshgrid(xs, ys, indexing="ij")
-            return Ra * ker(R, Z) * np.outer(Rb, Zb)
-
-        return 2.0 * np.pi * newton_cotes.integrate_simpson_2d(f, self.rs, self.zs)
-
-    def test_overlap_matches_numerical(self):
-        """op = '1' : cohérent avec l'intégration 2D directe"""
-        for a, b in ((0, 0), (0, 1), (0, 3), (50, 50), (373, 373)):
-            num = self.element_numerique(a, b, "1")
-            ex = exact_quadrature.matrix_element_exact(self.basis, a, b, "1", 20)
-            self.assertAlmostEqual(ex, num, delta=2e-4,
-                                   msg=f"S_{a},{b}: exact={ex}, num={num}")
-
-    def test_operators_match_numerical(self):
-        """op = r, z, Q20 : cohérent avec l'intégration 2D directe"""
-        for op, delta in (("r", 5e-3), ("z", 5e-3), ("Q20", 5e-3)):
-            for a, b in ((0, 0), (0, 1), (50, 50)):
-                num = self.element_numerique(a, b, op)
-                ex = exact_quadrature.matrix_element_exact(self.basis, a, b, op, 20)
-                self.assertAlmostEqual(ex, num, delta=delta,
-                                       msg=f"{op}_{a},{b}: exact={ex}, num={num}")
-
-    def test_different_m_zero(self):
-        """X_ab = 0 si m_a != m_b, quel que soit op"""
-        # 0 = (0,0,0) et 100 = (1,2,0) : m différents
-        self.assertNotEqual(nucleus.index_to_triplet(self.basis, 0)[0],
-                            nucleus.index_to_triplet(self.basis, 100)[0])
-        for op in ("1", "r", "z", "Q20"):
-            self.assertEqual(exact_quadrature.matrix_element_exact(self.basis, 0, 100, op, 20), 0.0)
-
-    def test_unknown_operator(self):
-        with self.assertRaises(ValueError):
-            exact_quadrature.matrix_element_exact(self.basis, 0, 0, "x", 20)
-
-
 class TestExactObservables(unittest.TestCase):
     """observable_quadrature = Tr(X rho) par quadrature exacte terme à terme."""
 
@@ -165,14 +99,6 @@ class TestExactObservables(unittest.TestCase):
         v20 = exact_quadrature.observable_quadrature(self.basis, "r", self.rho, 20)
         v30 = exact_quadrature.observable_quadrature(self.basis, "r", self.rho, 30)
         self.assertAlmostEqual(v20, v30, delta=1e-9)
-
-    def test_r_moment_analytic(self):
-        """X_00(r) = b_perp sqrt(pi)/2 analytique, retrouvée à 1e-12 dès n=15
-        (moment radial en u = r/b_perp par Gauss-Hermite, repli [0,inf) -> R)"""
-        expected = nucleus.BR * np.sqrt(np.pi) / 2.0
-        for n in (15, 20):
-            v = exact_quadrature.matrix_element_exact(self.basis, 0, 0, "r", n)
-            self.assertAlmostEqual(v, expected, delta=1e-12, msg=f"n={n}: {v} vs {expected}")
 
     def test_r_approx_not_exact(self):
         """à n=14 (< 15 requis pour r_perp), la quadrature n'est qu'approchée"""
