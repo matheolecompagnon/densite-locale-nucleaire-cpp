@@ -1,6 +1,6 @@
 """!
 @file c4_ho.py
-@author à compléter (responsable de la tâche C4)
+@author Mathéo Lecompagnon
 @brief Représentation HO : matrice des observables dans la base d'oscillateur
        harmonique et calcul des observables par trace.
 @details Principe (slides IPS-PROD) :

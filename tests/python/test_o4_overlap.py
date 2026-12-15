@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_o4_overlap.py
-@author à compléter (responsable de la tâche O4)
+@author Mathéo Lecompagnon
 @brief Tests unitaires de python/jmmm/o4_overlap.py : à faire passer pour la MR O4.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_o4_overlap.py
          Retirer chaque self.skipTest(...) en écrivant le test.

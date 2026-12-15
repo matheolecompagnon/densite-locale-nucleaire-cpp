@@ -1,6 +1,6 @@
 """!
 @file c2_newton_cotes.py
-@author à compléter (responsable de la tâche C2)
+@author Mathéo Glessmer
 @brief Intégration par Newton-Cotes composite : rectangles (gauche, milieu),
        trapèzes, Simpson, en 1D et en 2D.
 @details Une fonction par méthode. Chaque integrate_* construit ses noeuds
@@ -20,7 +20,6 @@
 import numpy as np
 
 from .c1_weighted_sum import weighted_sum_1d, weighted_sum_2d
-from .aliases import Function1D, Function2D
 
 
 #helper interne pour valider une subdivision régulière croissante et retourner le pas

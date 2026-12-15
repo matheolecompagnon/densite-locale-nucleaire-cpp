@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_c4_ho.py
-@author à compléter (responsable de la tâche C4)
+@author Mathéo Lecompagnon
 @brief Tests unitaires de python/jmmm/c4_ho.py (représentation HO : Tr(X rho)).
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_c4_ho.py
 @date 2026-12-02

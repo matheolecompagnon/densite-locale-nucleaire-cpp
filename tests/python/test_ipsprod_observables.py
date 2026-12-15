@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_ipsprod_observables.py
+@author Mathéo Lecompagnon
 @brief Test d'intégration IPS-PROD : cohérence des méthodes du tableau du sujet.
 @details Pour chaque observable (<r_perp>, <z>, <Q20>) et <1> = Tr(rho) :
          - intégration sur boîte (rectangles / trapèzes / Simpson, rho via le binding)

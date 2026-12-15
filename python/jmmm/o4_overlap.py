@@ -1,6 +1,6 @@
 """!
 @file o4_overlap.py
-@author à compléter (responsable de la tâche O4)
+@author Mathéo Lecompagnon
 @brief Matrice de recouvrement S_(a b) = <psi_a | psi_b> et test d'orthonormalité.
 @details S doit être proche de l'identité.
          La méthode d'intégration est passée en paramètre (Integrator2D).

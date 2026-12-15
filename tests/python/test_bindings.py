@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""
-Tests unitaires des bindings SWIG (module density_simulation).
+"""!
+@file test_bindings.py
+@author Matthieu Helluy
+@brief Tests unitaires des bindings SWIG (module density_simulation).
 
 Lancement :   python3 tests/python/test_bindings.py
 """

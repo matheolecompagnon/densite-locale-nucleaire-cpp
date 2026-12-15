@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_v1_density3d.py
-@author à compléter (responsable de la tâche V1)
+@author Matthieu Helluy
 @brief Tests unitaires de python/jmmm/v1_density3d.py.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_v1_density3d.py
 @date 2026-12-02

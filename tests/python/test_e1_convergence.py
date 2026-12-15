@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_e1_convergence.py
-@author à compléter (responsable de la tâche E1)
+@author Mathéo Lecompagnon
 @brief Tests unitaires de python/jmmm/e1_convergence.py : à faire passer pour la MR E1.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_e1_convergence.py
          Retirer chaque self.skipTest(...) en écrivant le test.
@@ -12,7 +12,6 @@ import os
 import sys
 import unittest
 
-import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "python"))

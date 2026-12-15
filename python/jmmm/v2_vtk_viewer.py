@@ -1,6 +1,6 @@
 """!
 @file v2_vtk_viewer.py
-@author à compléter (responsable de la tâche V2)
+@author Matthieu Helluy
 @brief Visionneuse VTK interactive de la densité 3D.
 @date 2026-12-02
 @copyright Copyright (c) 2026

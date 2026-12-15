@@ -1,7 +1,7 @@
 """!
 @file e2_exact_quadrature.py
-@author à compléter (responsable de la tâche E2)
-@brief Quadrature « exacte » : décomposition terme à terme sur les polynômes
+@author Mathéo Lecompagnon
+@brief Quadrature "exacte" : décomposition terme à terme sur les polynômes
        d'Hermite (en z) et de Laguerre généralisés (en r_perp).
 @details Principe : pour chaque intégrale 1D, on détermine la partie polynomiale
          de l'intégrande (après changement de variable), on génère les poids de
@@ -46,9 +46,6 @@ _Q20 = 0.25 * np.sqrt(5.0 / np.pi)
 
 ## Puissances (p_z, s_r) de l'opérateur X = z^p_z r_perp^s_r dans les moments 1D
 _OP_POWERS = {"1": (0, 0), "z": (1, 0), "r": (0, 1)}
-
-## Constante de l'opérateur quadrupolaire Q20 = (1/4) sqrt(5/pi) (2 z^2 - r_perp^2)
-_Q20 = 0.25 * np.sqrt(5.0 / np.pi)
 
 def _gauss_weights(n_points: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """! @brief Génère les poids des quadratures de Gauss.

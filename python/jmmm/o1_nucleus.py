@@ -1,6 +1,6 @@
 """!
 @file o1_nucleus.py
-@author à compléter (responsable de la tâche O1)
+@author Matthieu Helluy
 @brief Accès aux bindings C++ (density_simulation) et numérotation des états.
 @details Seul fichier du paquet qui importe les bindings : paramètres de la
          base, chemin de rho.arma et appel de rho_ultimate sont centralisés ici.

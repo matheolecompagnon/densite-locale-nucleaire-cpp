@@ -1,6 +1,6 @@
 """!
 @file c1_weighted_sum.py
-@author à compléter (responsable de la tâche C1)
+@author Mathéo Glessmer
 @brief Sommes pondérées 1D et 2D, utilisées par toutes les méthodes d'intégration.
 @details Toutes nos règles (Newton-Cotes composites et quadratures gaussiennes
          produit) s'écrivent sum_i w_i f(x_i) en 1D et sum_(i,j) wx[i] wy[j] V[i, j]

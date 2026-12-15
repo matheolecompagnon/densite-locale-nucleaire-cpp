@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_e2_exact_quadrature.py
-@author à compléter (responsable de la tâche E2)
+@author Mathéo Lecompagnon
 @brief Tests unitaires de python/jmmm/e2_exact_quadrature.py : à faire passer pour la MR E2.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_e2_exact_quadrature.py
          Retirer chaque self.skipTest(...) en écrivant le test.
