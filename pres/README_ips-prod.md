@@ -22,6 +22,27 @@ Dans les slides on ne parle pas de "C1, O3..." : les profs ne connaissent pas no
 
 ---
 
+## Unités et interprétation physique (référence pour l'oral)
+
+Rappel de la définition : `<X> = 2 pi ∫∫ X(r_perp, z) rho(r_perp, z) r_perp dr_perp dz`. Comme `rho` est en fm^-3 et `r_perp dr_perp dz` en fm^3, l'intégrale de `rho` seule est sans dimension, et `<X>` a les unités de `X`.
+
+| objet | unités | interprétation physique |
+|---|---|---|
+| `psi_a(r)` fonctions de base | fm^(-3/2) | normalisées : ∫\|psi\|² d³r = 1 |
+| `rho(r_perp, z)` densité locale | fm^-3 | nombre de neutrons par unité de volume au point (r_perp, z) |
+| `rho_ab` matrice densité | sans unité | nombres d'occupation ; Tr(rho) = N |
+| `<1>` | sans unité | nombre total de neutrons : N = 260 (= Tr(rho)) |
+| `<z>` | fm | somme des z des neutrons ; `<z>`/N = cote du centre de masse (≈ 0 : noyau centré) |
+| `<r_perp>` | fm | somme des distances à l'axe ; `<r_perp>`/N = 1118.1149/260 ≈ 4.30 fm = distance moyenne d'un neutron à l'axe z |
+| `<Q20>` | fm^2 | moment quadrupolaire de masse, Q20 = (1/4) sqrt(5/pi) (2 z² − r_perp²) ; `<Q20>`/N ≈ 630.78/260 ≈ 2.43 fm² par neutron ; > 0 = noyau allongé selon z (prolaté, "ballon de rugby"), < 0 = aplati |
+| `S_ab` | sans unité | recouvrement <psi_a \| psi_b> = delta_ab (base orthonormée) |
+| `b_perp`, `b_z` | fm | longueurs de l'oscillateur harmonique déformé : 1.936 et 2.830 fm |
+| boîte de la visu 3D | fm | x, y ∈ [−10, 10], z ∈ [−20, 20], grille 32 x 32 x 64 |
+
+Règle pratique à l'oral : `<1>`, `<z>`, `<r_perp>`, `<Q20>` sont des **sommes sur les 260 neutrons** (grandeurs extensives) ; diviser par 260 donne la moyenne par neutron.
+
+---
+
 ## 1. Titre (M. Lecompagnon)
 
 "On a un noyau atomique dont on connaît la densité rho. Le but de cette partie : en tirer des grandeurs physiques. Toutes s'écrivent comme la formule affichée : une intégrale de rho multipliée par une fonction X. Tout notre travail, c'est de calculer ces intégrales et de vérifier qu'on les calcule bien."
@@ -90,6 +111,7 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 - Première ligne : "Chaque fonction de base psi est le produit d'une partie en z (Hermite) et d'une partie en r (Laguerre). On est en coordonnées cylindriques : ça ajoute un facteur r_perp dans toutes les intégrales. Rien ne dépend de l'angle theta, donc l'intégrale sur theta donne 2 pi, ou 0 si les deux fonctions n'ont pas le même m."
 - Les formules : "Chaque grandeur devient une intégrale double en r et z." Ce sont les observables que j'ai définis (les noyaux de O2/O3).
 - Lire les points du bas : <1> nombre de particules, <z> centre, Q20 allongé ou aplati, S = I comme test.
+- Unités à dire à l'oral : rho en fm^-3, <1> sans unité (260 neutrons), <z> et <r_perp> en fm (sommes sur les 260 neutrons, /260 pour la moyenne par neutron), <Q20> en fm^2, S sans unité — tableau de référence « Unités et interprétation physique » en haut du script.
 
 ## 10. Théorie : méthodes d'intégration (M. Helluy)
 
@@ -147,7 +169,7 @@ Le code : "On a dû corriger une incohérence : les méthodes d'intégration pas
 
 - Ligne S : plus la méthode est d'ordre élevé, plus S est proche de l'identité. La quadrature exacte arrive à 2.7e-14, la précision de l'ordinateur. À 14 noeuds, H_14 s'annule sur tous les noeuds de Gauss donc S_aa = 0 pour n_z >= 14 : la quadrature approchée montre une erreur de 1, c'est le piège du "trop peu de noeuds".
 - Lignes observables : toutes les méthodes donnent les mêmes chiffres à 4 décimales (1118.11, ~0, 630.78). La quadrature exacte à 20 noeuds est exacte à la précision machine, y compris pour <r_perp> (slide 12).
-- Physique : 260 particules, noyau centré (<z> à peu près 0), une particule est en moyenne à 4.3 fm de l'axe, et Q20 positif veut dire que le noyau est allongé le long de z, comme un ballon de rugby — ce qu'on voit aussi sur la coupe 2D de la slide 8.
+- Physique : 260 particules, noyau centré (<z> à peu près 0), une particule est en moyenne à 4.3 fm de l'axe (<r_perp>/260 = 1118.1149/260), et Q20 positif veut dire que le noyau est allongé le long de z, comme un ballon de rugby (<Q20> en fm^2, ~2.43 fm^2 par neutron) — ce qu'on voit aussi sur la coupe 2D de la slide 8. Unités : voir le tableau en haut du script.
 
 ## 17. Résultats E : convergence (M. Glessmer)
 
