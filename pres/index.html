@@ -32,6 +32,7 @@
       /* petits titres de colonne */
       .titre-col { font-weight: bold; font-size: 0.85em; text-align: center; margin-bottom: 0.2em; }
       .remark-slide-content img { max-width: 100%; height: auto; }
+      .zoom img { max-height: 530px; width: auto; }
       .tests table { font-size: 0.68em; }
       .tests td:nth-child(2) { text-align: left !important; }
       .petit { font-size: 0.8em; }
@@ -95,8 +96,75 @@ IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
 ]
 
 ---
+class: top
+# I.1 - Organisation du projet : les tâches
 
-# I - Le système étudié : un noyau déformé en base HO
+.hcenter[
+![](images/taches_ips_prod.svg)
+]
+
+---
+
+class: top
+# I.2 - Les tâches : socle, intégration, observables
+
+.hcenter.zoom[
+![](images/taches_ips_prod_gauche.svg)
+]
+
+---
+
+class: top
+# I.3 - Les tâches : études, visualisation, soutenance
+
+.hcenter.zoom[
+![](images/taches_ips_prod_droite.svg)
+]
+
+---
+
+# I.4 - Organisation du projet : planning
+
+.hcenter[
+![](images/planning_ips_prod.svg)
+]
+
+.row[
+.column.w45[
+
+| | nombre |
+|:--|--:|
+| merge requests | 41 |
+| tâches | 15 |
+| tests Python | 72 |
+
+]
+]
+
+.points[
+- une tâche = un fichier = une merge request
+- signatures figées avant de coder, tests écrits avec le code
+]
+
+---
+
+class: top
+# I.5 - Organisation du projet : architecture
+
+.hcenter[
+![](images/architecture_ips_prod.svg)
+]
+
+.points[
+- trait plein : import réel entre fichiers ; tirets : passé à l'exécution
+- seul `o1_nucleus` importe le C++ : paramètres de la base, chemin de `rho.arma`, appel à `rho_ultimate`
+- observables et `S` n'importent pas les méthodes : on leur passe la méthode en paramètre
+- `v2` et `v3` reçoivent le tableau 3D, sans dépendre de la façon de le calculer
+]
+
+---
+
+# II - Le système étudié : un noyau déformé en base HO
 
 .row[
 .column.w55[
@@ -118,7 +186,7 @@ IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
 
 ---
 
-# II.1 - Théorie : ce qu'on intègre
+# III.1 - Théorie : ce qu'on intègre
 
 `$$\psi_a(r_\perp, z) = Z(z, n_{z_a})\,R(r_\perp, m_a, n_a) \qquad \mathrm{d}^3\mathbf{r} = r_\perp\,\mathrm{d}r_\perp\,\mathrm{d}z\,\mathrm{d}\theta \qquad \int_0^{2\pi} e^{i(m_b - m_a)\theta}\,\mathrm{d}\theta = 2\pi\,\delta_{m_a m_b}$$`
 
@@ -145,7 +213,7 @@ IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
 
 ---
 
-# II.2 - Théorie : méthodes d'intégration
+# III.2 - Théorie : méthodes d'intégration
 
 | méthode | poids | erreur |
 |:--|:--|:--|
@@ -174,7 +242,7 @@ IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
 
 ---
 
-# II.3 - Théorie : quadrature exacte (poids x polynôme)
+# III.3 - Théorie : quadrature exacte (poids x polynôme)
 
 `$$x = \frac{z}{b_z} : \quad \int Z_a Z_b\, z^p\,\mathrm{d}z = b_z \int_{-\infty}^{+\infty} e^{-x^2}\, \underbrace{H_{n_{z_a}}(x)\,H_{n_{z_b}}(x)\,(b_z x)^p}_{P(x)\ \text{polynôme}}\,\mathrm{d}x$$`
 
@@ -190,7 +258,7 @@ IPS-PROD - M. Glessmer - M. Helluy - M. Lecompagnon - ENSIIE - 2026
 
 ---
 
-# II.4 - Théorie : le cas `$r_\perp$` (`$\sqrt{\eta}$` n'est pas un polynôme)
+# III.4 - Théorie : le cas `$r_\perp$` (`$\sqrt{\eta}$` n'est pas un polynôme)
 
 .row[
 .column.w50[
@@ -216,7 +284,7 @@ l'opérateur `$r_\perp$` apporte `$\sqrt{\eta}$` : **jamais exact** en Gauss-Lag
 
 ---
 
-# III - Implémentation : un seul contrat
+# IV - Implémentation : un seul contrat
 
 ```python
 Function2D   = Callable[[np.ndarray, np.ndarray], np.ndarray]   # f(rs, zs) -> (len(rs), len(zs))
@@ -241,12 +309,11 @@ compute_overlap(basis, a, b, rs, zs, integrate_trapezoid_2d)
 .points[
 - `rho_ultimate` est appelée une seule fois par calcul, sur toute la grille
 - changer de méthode = changer un argument
-- un seul fichier (`o1_nucleus`) importe le C++ : paramètres de la base, `rho.arma`, appel à `rho_ultimate`
 ]
 
 ---
 
-# IV - Tests
+# V - Tests
 
 .tests[
 
@@ -273,7 +340,7 @@ compute_overlap(basis, a, b, rs, zs, integrate_trapezoid_2d)
 
 ---
 
-# V - Choix
+# VI - Choix
 
 .row[
 .column.w30[
@@ -321,7 +388,7 @@ V = f(rs, zs)      # après : axes 1D, comme le dit le contrat
 
 ---
 
-# VI.1 - Résultats E : le tableau du sujet
+# VII.1 - Résultats E : le tableau du sujet
 
 | | rectangles | trapèzes | Simpson | quad. approchée | quad. exacte | HO |
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -342,7 +409,7 @@ V = f(rs, zs)      # après : axes 1D, comme le dit le contrat
 
 ---
 
-# VI.2 - Résultats E : convergence
+# VII.2 - Résultats E : convergence
 
 .row[
 .column.w50.hcenter[
@@ -362,7 +429,7 @@ V = f(rs, zs)      # après : axes 1D, comme le dit le contrat
 
 ---
 
-# VI.3 - Résultats E : `$S = I$`
+# VII.3 - Résultats E : `$S = I$`
 
 .hcenter[
 ![](images/s_moins_i.png)
@@ -377,7 +444,7 @@ V = f(rs, zs)      # après : axes 1D, comme le dit le contrat
 
 ---
 
-# VII - Résultats V : densité 3D avec VTK
+# VIII - Résultats V : densité 3D avec VTK
 
 .row[
 .column.w50.hcenter[
