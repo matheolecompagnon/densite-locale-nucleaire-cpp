@@ -4,7 +4,7 @@ Les slides sont dans `pres/index.html`. Elles ne gardent que des formules, des c
 
 Pour ouvrir : `pres/index.html` dans Firefox, flèches pour avancer, `p` pour le mode présentateur.
 
-Répartition selon qui a fait quoi (le nom entre parenthèses dans chaque titre indique qui parle) :
+Répartition selon qui a fait quoi (les titres des slides ne portent pas de nom, la répartition est donnée ici) :
 
 - M. Lecompagnon : slides 1, 2, 3, 6, 9, 16, 20 — sujet, tâches et planning (organisation), observables (III.1), tableau du sujet (VII.1), conclusion (7 slides, ~3 min 30)
 - M. Glessmer : slides 4, 13, 14, 15, 17, 18 — zoom intégration du diagramme, implémentation des méthodes (contrat, tests, choix), résultats E sur ces méthodes : convergence (VII.2), S = I (VII.3) (6 slides, ~3 min)
@@ -93,7 +93,7 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 - Un seul fichier, `o1_nucleus`, importe le code C++ (c'est mon binding). Si le C++ change, on ne modifie qu'un endroit.
 - Les fichiers des observables et de S n'importent pas les méthodes d'intégration : on leur passe la méthode en paramètre (tirets). Les deux groupes ont donc pu être codés en même temps.
 - Même idée pour la visualisation : la visionneuse VTK et l'export ParaView reçoivent le tableau 3D déjà calculé.
-- Les quadratures de Gauss (`c3_quadrature`) ne sont importées que par les tests : la quadrature exacte utilise directement les noeuds et poids de NumPy.
+- `c3_quadrature` (somme pondérée `sum w_i g(x_i)` au-dessus de `c1`, noeuds/poids de Gauss lus dans `numpy.polynomial`) sert à la quadrature exacte `e2` et aux méthodes approchées ; seules les méthodes d'intégration reçoivent les noeuds en argument.
 - `aliases` contient les types partagés, importés par presque tous les fichiers (pas de flèche pour ne pas surcharger).
 
 ## 8. Le système étudié : noyau déformé, base HO (M. Helluy)
@@ -118,7 +118,7 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 "Sur ordinateur on remplace l'intégrale par une somme : des valeurs de la fonction fois des poids. Le tableau donne les poids de chaque méthode et la vitesse à laquelle l'erreur diminue quand le pas h diminue : en h, en h^2 ou en h^4."
 
 - Gauss : "Les quadratures de Gauss choisissent elles-mêmes où placer les points. Avec n points, elles sont exactes pour tout polynôme de degré jusqu'à 2n - 1."
-- Le bas : "Après un changement de variable, nos fonctions de base sont exactement un polynôme fois une exponentielle. C'est le cadre de Gauss-Hermite en z et de Gauss-Laguerre en r. Donc S peut se calculer exactement."
+- Le bas : "Après un changement de variable, nos fonctions de base sont exactement un polynôme fois une exponentielle. C'est le cadre de Gauss-Hermite en z (x = z/b_z) et de Gauss-Laguerre en r_perp (eta = r_perp^2/b_perp^2, moments pairs s pair). Donc S peut se calculer exactement. Pour r_perp lui-même (s impair), voir slide 12."
 - Côté théorie (ce que j'ai fait) : les poids et l'ordre d'erreur de chaque méthode viennent de l'analyse du reste de Taylor ; côté implémentation (M. Glessmer, slide 13), chaque méthode n'est qu'une liste de poids passée à la même somme pondérée.
 
 ## 11. Théorie : quadrature exacte (poids x polynôme) (M. Helluy)
@@ -175,12 +175,12 @@ Le code : "On a dû corriger une incohérence : les méthodes d'intégration pas
 
 "On calcule la même grandeur avec des pas de plus en plus petits et on trace l'erreur. Les axes sont logarithmiques : une erreur en h^p devient une droite de pente p. Chaque courbe est une des méthodes que j'ai implémentées : les pentes mesurées confirment l'ordre théorique de chacune."
 
-- À gauche, <r_perp> : on retrouve les pentes de la théorie, 1, 2, 2 et 4.
+- À gauche, <r_perp> : pentes mesurées 1.10, 1.97, 1.99, 3.92 pour 1, 2, 2, 4 attendus (slide VII.2).
 - À droite, Q20 : le rectangle à gauche a une pente 2 et tombe pile sur les trapèzes. Ce n'est pas un bug. Son erreur en h dépend des valeurs de la fonction aux bords, et ici la fonction est presque nulle aux bords. Il ne reste que l'erreur en h^2.
 
 ## 18. Résultats E : S = I (M. Glessmer)
 
-"Chaque image est la matrice S - I, 374 x 374, obtenue avec les méthodes que j'ai implémentées (Simpson à gauche, Gauss à droite). Chaque point est une case. Sombre = proche de 0, jaune = plus grosse erreur."
+"L'image montre la matrice S - I, 374 x 374, en deux panneaux : Simpson 200 x 400 à gauche, Gauss 18 points à droite (les deux méthodes que j'ai implémentées, voir `pres/scripts/figures_ips_prod.py`). Chaque point est une case. Sombre = proche de 0, jaune = plus grosse erreur."
 
 Oui, la forme est normale, et elle s'explique :
 
@@ -222,15 +222,13 @@ Depuis la racine du dépôt :
 # diagrammes (tâches, zooms, architecture, planning)
 python3 pres/scripts/diagramme_taches.py
 # courbes de convergence
-PYTHONPATH=python tests/python/venv/bin/python -m jmmm.e1_convergence
-# coupe 2D de la densité (slide 8) : écrit images/density_naif_2D.png à la racine
-make generate
-mv images/density_naif_2D.png pres/images/density_naif_2D.png
-# S - I
-PYTHONPATH=python tests/python/venv/bin/python pres/scripts/figures_ips_prod.py
+PYTHONPATH=python .venv/bin/python -m jmmm.e1_convergence
+# coupe 2D de la densité (slide 8) : pres/images/density_naif_2D.png est suivi dans le dépôt
+# S - I (deux panneaux : Simpson, Gauss 18 points)
+PYTHONPATH=python .venv/bin/python pres/scripts/figures_ips_prod.py
 # captures VTK
-PYTHONPATH=python tests/python/venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive
+PYTHONPATH=python .venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive
 mv density_3d.png pres/images/v2_vtk.png
-PYTHONPATH=python tests/python/venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive --cut
+PYTHONPATH=python .venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive --cut
 mv density_3d.png pres/images/v2_vtk_coupe.png
 ```
