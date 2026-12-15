@@ -18,11 +18,10 @@
                  - s pair : en eta = r_perp^2/b_perp^2 (poids e^-eta),
                    R_a R_b e^eta (b_perp sqrt(eta))^s est un polynôme en eta de degré
                    |m| + n_a + n_b + s/2 -> Gauss-Laguerre exact si n suffisant ;
-                 - s impair (opérateur r_perp) : en eta, g_r contiendrait eta^(1/2)
-                   (non polynomial, jamais exact) ; on passe en u = r/b_perp
-                   (poids e^-u^2 sur R) : g_r = u^(2|m|+s+1) L_a(u^2) L_b(u^2) est un
-                   polynôme PAIR de degré 2|m|+s+1+2n_a+2n_b, donc repli
-                   [0,+oo) -> R et Gauss-Hermite exact si n_points >= 15.
+                 - s impair (opérateur r_perp) : en u = r/b_perp (poids e^-u^2 sur R),
+                   g_r = u^(2|m|+s+1) L_a(u^2) L_b(u^2) est un polynôme PAIR de degré
+                   2|m|+s+1+2n_a+2n_b, donc repli [0,+oo) -> R et Gauss-Hermite
+                   exact si n_points >= 15.
          Seul m_a = m_b contribue (m-diagonalité).
          Dans la base du projet (n_z <= 17, |m| + 2n <= 13) :
          n_points = 20 rend S_ab, <z>, <Q20> et <r_perp> exacts (machine).

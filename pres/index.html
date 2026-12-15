@@ -36,8 +36,6 @@
       .tests table { font-size: 0.68em; }
       .tests td:nth-child(2) { text-align: left !important; }
       .petit { font-size: 0.8em; }
-      /* formules display dans une colonne : assez petites pour tenir dans la colonne */
-      .small-math .katex-display { font-size: 0.78em; margin: 0.4em 0; }
     </style>
   </head>
   <body>
@@ -260,28 +258,16 @@ class: top
 
 ---
 
-# III.4 - Théorie : le cas `$r_\perp$` (`$\sqrt{\eta}$` n'est pas un polynôme)
+# III.4 - Théorie : le cas `$r_\perp$` (variable `$u = r_\perp/b_\perp$`)
 
-.row[
-.column.w50.small-math[
-.titre-col[En `$\eta = r_\perp^2/b_\perp^2$` (Laguerre)]
-
-`$$\int_0^{+\infty} e^{-\eta}\, P(\eta)\, \sqrt{\eta}\,\mathrm{d}\eta$$`
-
-l'opérateur `$r_\perp$` apporte `$\sqrt{\eta}$` : **jamais exact** en Gauss-Laguerre
-]
-.column.w50.small-math[
-.titre-col[En `$u = r_\perp/b_\perp$` (Hermite)]
-
-`$$\int_0^{+\infty} R_a R_b\, r_\perp^2\,\mathrm{d}r_\perp = b_\perp^3 \int_0^{+\infty} e^{-u^2}\, \underbrace{u^{2|m|+2}\, L_{n_a}(u^2)\, L_{n_b}(u^2)}_{\text{polynôme pair en } u}\,\mathrm{d}u$$`
-]
-]
+`$$u = \frac{r_\perp}{b_\perp} : \quad \int_0^{+\infty} R_a R_b\, r_\perp^2\,\mathrm{d}r_\perp = b_\perp^3 \int_0^{+\infty} e^{-u^2}\, \underbrace{u^{2|m|+2}\, L_{n_a}(u^2)\, L_{n_b}(u^2)}_{\text{polynôme pair en } u}\,\mathrm{d}u$$`
 
 `$$= \frac{b_\perp^3}{2} \int_{-\infty}^{+\infty} e^{-u^2}\, \tilde g(u)\,\mathrm{d}u$$` : repli de `$\mathbb{R}_+$` sur `$\mathbb{R}$` (intégrande paire, facteur `$1/2$`) → **Gauss-Hermite exact**
 
 .points[
-- en `$u$`, le noyau `$r_\perp$` redevient polynomial : degré max `$2|m| + 2 + 2n_a + 2n_b \le 28$` → exact dès `$n \ge 15$` noeuds
-- résultat : `$\langle \hat r_\perp \rangle = 1118.1149$` exact à 20 noeuds (1118.05 avec la quadrature approchée)
+- en `$u = r_\perp/b_\perp$`, le jacobien `$r_\perp\,\mathrm{d}r_\perp$` donne `$b_\perp^2\,u\,\mathrm{d}u$` et le noyau `$r_\perp$` donne `$b_\perp u$` : l'intégrande est un **polynôme pair en `$u$`** fois `$e^{-u^2}$`
+- degré max `$2|m| + 2 + 2n_a + 2n_b \le 28$` → exact dès `$n \ge 15$` noeuds
+- résultat : `$\langle \hat r_\perp \rangle = 1118.1149$` exact à 20 noeuds
 ]
 
 ---
@@ -403,7 +389,7 @@ V = f(rs, zs)      # après : axes 1D, comme le dit le contrat
 - grilles 200 x 400 ; boîte `$[0,12]\times[-20,20]$` pour les observables, `$[0,15]\times[-25,25]$` pour `$S$`
 - quad. approchée = 14 noeuds Gauss, terme à terme ; quad. exacte = 20 noeuds partout : Gauss-Hermite en `$z$`, et en `$r$` Gauss-Laguerre en `$\eta$` (s pair) ou Gauss-Hermite en `$u = r/b_\perp$` replié sur `$\mathbb{R}$` (s impair, intégrande paire) ; HO = `$\mathrm{Tr}(X\rho)$` avec `$X_{ab}$` intégrés (Simpson 60 x 120)
 - \* à 14 noeuds, `$H_{14}$` s'annule sur tous les noeuds : `$S_{aa}=0$` pour `$n_z \ge 14$` ; à 18+ noeuds, exact à 2.7e-14
-- `$\langle \hat r_\perp\rangle$` : en `$\eta = r_\perp^2/b_\perp^2$` le noyau donne `$\sqrt{\eta}$` (non polynomial, jamais exact) ; en `$u = r_\perp/b_\perp$` il est polynomial et pair, d'où le repli sur `$\mathbb{R}$` et l'exactitude à 20 noeuds
+- `$\langle \hat r_\perp\rangle$` : en `$u = r_\perp/b_\perp$` l'intégrande est un polynôme pair, repli sur `$\mathbb{R}$` → Gauss-Hermite exact à 20 noeuds (1118.1149)
 - `$\langle \hat 1 \rangle = 260$` : on retrouve le nombre de particules (trace de `$\rho$`)
 - `$\langle \hat z \rangle \approx 0$` : noyau centré ; `$\langle \hat r_\perp \rangle / 260 = 4.3$` fm
 - `$\langle \hat Q_{20} \rangle > 0$` : noyau allongé le long de `$z$`

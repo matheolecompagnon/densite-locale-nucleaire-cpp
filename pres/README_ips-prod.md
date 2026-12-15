@@ -101,7 +101,7 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 
 ## 11. Théorie : quadrature exacte (poids x polynôme) (M. Helluy)
 
-"C'est le cœur de notre partie calcul. Après changement de variable, chaque intégrale 1D s'écrit poids exponentiel fois polynôme : en z avec x = z/b_z, le poids est e^{-x^2} et le reste est un produit de polynômes d'Hermite ; en r_perp avec eta = r_perp^2/b_perp^2, le poids est e^{-eta} et le reste est polynomial en eta."
+"C'est le cœur de notre partie calcul. Après changement de variable, chaque intégrale 1D s'écrit poids exponentiel fois polynôme : en z avec x = z/b_z, le poids est e^{-x^2} et le reste est un produit de polynômes d'Hermite ; en r_perp pour les moments pairs (s pair), avec eta = r_perp^2/b_perp^2, le poids est e^{-eta} ; le cas de r_perp lui-même (s impair) est la slide 12."
 
 - "Une quadrature de Gauss approche l'intégrale par une somme pondérée, et elle est exacte dès que le degré du polynôme est inférieur à 2n - 1."
 - "Ici le degré maximal en z vient de H_17 au carré : degré 34. Il faut donc au moins 18 points. À 20 points, tout est exact à la précision machine."
@@ -109,11 +109,10 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 
 ## 12. Théorie : le cas r_perp (M. Helluy)
 
-"Un observable résiste : r_perp. En eta, l'opérateur r_perp apporte un facteur racine de eta, qui n'est pas un polynôme : Gauss-Laguerre n'est jamais exact, même avec beaucoup de points."
+"Pour r_perp, on change de variable : u = r_perp/b_perp. Le jacobien r dr devient b_perp^2 u du, et le noyau r_perp devient b_perp u : l'intégrande est un polynôme PAIR en u fois e^{-u^2} sur [0, +inf)."
 
-- "La solution : changer de variable. En u = r_perp/b_perp, le jacobien r dr devient u du, et le noyau r_perp devient u^2 : l'intégrande est un polynôme PAIR en u fois e^{-u^2} sur [0, +inf)."
-- "Comme il est pair, on replie l'intégrale sur R tout entier (facteur 1/2) : on retombe exactement dans le cadre de Gauss-Hermite, et le calcul devient exact. Degré maximal 28, donc exact dès 15 noeuds."
-- "Résultat : <r_perp> = 1118.1149 exact à 20 noeuds, contre 1118.05 avec la quadrature approchée. C'est ce choix de variable qui rend la quadrature exacte possible pour les quatre observables."
+- "Comme il est pair, on replie l'intégrale sur R tout entier (facteur 1/2) : on retombe exactement dans le cadre de Gauss-Hermite, et le calcul est exact. Degré maximal 28, donc exact dès 15 noeuds."
+- "Résultat : <r_perp> = 1118.1149 exact à 20 noeuds. C'est ce choix de variable qui rend la quadrature exacte possible pour les quatre observables."
 
 ## 13. Implémentation : un seul contrat (M. Glessmer)
 
