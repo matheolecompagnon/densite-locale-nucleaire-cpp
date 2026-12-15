@@ -232,7 +232,7 @@ matrice `$\rho_{ab}$` : 374 x 374, fournie par le sujet (`rho.arma`)
 ]
 .column.w50[
 `$$\eta = \frac{r_\perp^2}{b_\perp^2} \;\Rightarrow\; R_a R_b\, r_\perp\,\mathrm{d}r_\perp = \tfrac{b_\perp^2}{2}\,P(\eta)\,e^{-\eta}\,\mathrm{d}\eta$$`
-.hcenter.petit[Gauss-Laguerre]
+.hcenter.petit[Gauss-Laguerre (moments pairs, `$s$` pair)]
 ]
 ]
 
@@ -240,6 +240,7 @@ matrice `$\rho_{ab}$` : 374 x 374, fournie par le sujet (`rho.arma`)
 - toutes les méthodes s'écrivent comme une somme pondérée : une seule fonction de base pour toutes
 - en 2D : produit des poids des deux axes
 - après changement de variable, `$S_{ab}$` = polynôme `$\times$` exponentielle : Gauss le calcule exactement
+- pour `$r_\perp$` lui-même (`$s = 1$`) : variable `$u = r_\perp/b_\perp$`, intégrande polynomiale paire, repli sur `$\mathbb{R}$` → Gauss-Hermite exact (slide III.4)
 ]
 
 ---
