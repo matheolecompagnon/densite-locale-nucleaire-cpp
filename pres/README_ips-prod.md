@@ -84,7 +84,7 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 - Dates tirées de l'historique Git. Les étapes se chevauchent un peu : la visualisation a avancé en même temps que l'intégration, car elle n'en dépend pas.
 - Une tâche = un fichier = une merge request. Ça évite les conflits Git qu'on avait eus en IPS-DEV.
 - Les signatures des fonctions ont été écrites et figées avant de coder, pour que chacun puisse avancer sans attendre les autres.
-- Chiffres : 41 merge requests, 15 tâches, 72 tests Python.
+- Chiffres : 43 merge requests, 15 tâches, 72 tests Python.
 
 ## 7. Organisation du projet : architecture (M. Helluy)
 
