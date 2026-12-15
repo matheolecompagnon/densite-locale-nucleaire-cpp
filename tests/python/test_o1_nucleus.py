@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_o1_nucleus.py
-@author à compléter (responsable de la tâche O1)
+@author Matthieu Helluy
 @brief Tests unitaires de python/jmmm/o1_nucleus.py : à faire passer pour la MR O1 (et B0 pour test_b_perp_bz_parameters).
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_o1_nucleus.py
          Retirer chaque self.skipTest(...) en écrivant le test.
@@ -12,7 +12,6 @@ import os
 import sys
 import unittest
 
-import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "python"))

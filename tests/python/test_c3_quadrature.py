@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_c3_quadrature.py
-@author à compléter (responsable de la tâche C3)
+@author Mathéo Glessmer
 @brief Tests unitaires de python/jmmm/c3_quadrature.py : à faire passer pour la MR C3.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_c3_quadrature.py
          Retirer chaque self.skipTest(...) en écrivant le test.

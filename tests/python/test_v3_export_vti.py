@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_v3_export_vti.py
-@author à compléter (responsable de la tâche V3)
+@author Matthieu Helluy
 @brief Tests unitaires de python/jmmm/v3_export_vti.py.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_v3_export_vti.py
 @date 2026-12-02

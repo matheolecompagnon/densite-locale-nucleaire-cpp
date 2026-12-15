@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_o2_o3_observables.py
-@author à compléter (responsable de la tâche O2 / O3)
+@author Mathéo Lecompagnon
 @brief Tests unitaires de python/jmmm/o2_o3_observables.py : à faire passer pour la MR O2 / O3.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_o2_o3_observables.py
          Retirer chaque self.skipTest(...) en écrivant le test.

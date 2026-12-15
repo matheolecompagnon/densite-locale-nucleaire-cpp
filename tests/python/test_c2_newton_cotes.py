@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_c2_newton_cotes.py
-@author à compléter (responsable de la tâche C2)
+@author Mathéo Glessmer
 @brief Tests unitaires de python/jmmm/c2_newton_cotes.py : à faire passer pour la MR C2.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_c2_newton_cotes.py
          Retirer chaque self.skipTest(...) en écrivant le test.

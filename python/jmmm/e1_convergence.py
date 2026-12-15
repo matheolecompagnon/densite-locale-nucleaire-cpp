@@ -1,6 +1,6 @@
 """!
 @file e1_convergence.py
-@author à compléter (responsable de la tâche E1)
+@author Mathéo Lecompagnon
 @brief Études de convergence pour la présentation.
 @details Montre les ordres O(h), O(h^2), O(h^4) des méthodes de Newton-Cotes
          en traçant l'erreur en fonction du pas (log-log).

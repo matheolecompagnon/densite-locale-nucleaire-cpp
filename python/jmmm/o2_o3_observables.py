@@ -1,6 +1,6 @@
 """!
 @file o2_o3_observables.py
-@author à compléter (responsable des tâches O2 et O3)
+@author Mathéo Lecompagnon
 @brief Noyaux des observables et calcul de r_perp, z et Q20 par intégration.
 @details valeur moyenne de X = 2 pi integral integral noyau(r_perp, z) rho(r_perp, z) dr_perp dz,
          rho étant fournie par nucleus.rho (binding rho_ultimate, boîte noire).

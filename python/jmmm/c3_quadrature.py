@@ -1,6 +1,6 @@
 """!
 @file c3_quadrature.py
-@author à compléter (responsable de la tâche C3)
+@author Mathéo Glessmer
 @brief Quadratures gaussiennes 1D et produit 2D.
 @details integral_a^b omega(x) g(x) dx ~ sum_i w_i g(x_i). Noeuds et poids
          récupérés de numpy.polynomial (leggauss, laggauss, hermgauss).

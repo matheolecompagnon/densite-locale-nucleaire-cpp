@@ -1,6 +1,6 @@
 """!
 @file c4_ho.py
-@author à compléter (responsable de la tâche C4)
+@author Mathéo Lecompagnon
 @brief Représentation HO : matrice des observables dans la base d'oscillateur
        harmonique et calcul des observables par trace.
 @details Principe (slides IPS-PROD) :
@@ -13,13 +13,23 @@
                        * integral integral psi_a(r, z) X(r, z) psi_b(r, z) r dr dz.
          La méthode d'intégration est passée en paramètre (Integrator2D) :
          ce module n'importe pas c2_newton_cotes.
+         Une version par quadrature exacte des éléments de matrice est aussi
+         fournie (matrix_element_exact), via les moments 1D de
+         e2_exact_quadrature (z_moment / r_moment).
 @date 2026-12-02
 @copyright Copyright (c) 2026
 """
 import numpy as np
 
 from . import o1_nucleus as nucleus
+from . import e2_exact_quadrature as e2_quadrature
 from .aliases import Function2D, Integrator2D
+
+## Constante de l'opérateur quadrupolaire Q20 = (1/4) sqrt(5/pi) (2 z^2 - r_perp^2)
+_Q20 = 0.25 * np.sqrt(5.0 / np.pi)
+
+## Puissances (p_z, s_r) de l'opérateur X = z^p_z r_perp^s_r dans les moments 1D
+_OP_POWERS = {"1": (0, 0), "z": (1, 0), "r": (0, 1)}
 
 
 # ---------------------------------------------------------------- base
@@ -136,6 +146,48 @@ def matrix_element(basis: "nucleus.ds.Basis", a: int, b: int, op: str,
                 * basis_function(basis, b, xs, ys))
 
     return 2.0 * np.pi * integrator(f, rs, zs)
+
+
+def matrix_element_exact(basis: "nucleus.ds.Basis", a: int, b: int, op: str,
+                         n_points: int) -> float:
+    """! @brief X_(a b) = <psi_a | X | psi_b> par quadrature exacte, via les
+             moments 1D de e2_exact_quadrature (z_moment / r_moment).
+    @param basis base du binding
+    @param a indice linéaire du premier état
+    @param b indice linéaire du second état
+    @param op une de {"1", "r", "z", "Q20"}
+    @param n_points nombre de noeuds de Gauss par axe
+    @return float X_(a b)
+    @post X_(a b) = 0 si m_a != m_b ; exact (machine) pour n_points >= 20
+          pour tous les opérateurs, y compris "r" (moment radial en u = r/b_perp
+          par Gauss-Hermite, repli pair)
+    @details X_(a b) = 2 pi delta_(m_a, m_b) int int psi_a X psi_b r dr dz,
+             factorisé en un moment z et un moment r (e2_exact_quadrature) ;
+             pour Q20 = (1/4)sqrt(5/pi)(2 z^2 - r_perp^2), linéarité :
+             X_(a b) = 2 pi (1/4)sqrt(5/pi) [2 Z(nza,nzb,2) R(m,na,nb,0)
+                                               - Z(nza,nzb,0) R(m,na,nb,2)]
+    """
+    if op not in ("1", "r", "z", "Q20"):
+        raise ValueError(f"opérateur inconnu : {op!r} (attendu : '1', 'r', 'z' ou 'Q20')")
+
+    m_a, n_a, nz_a = index_to_triplet(basis, a)
+    m_b, n_b, nz_b = index_to_triplet(basis, b)
+
+    # l'intégrale sur theta donne 2 pi si m_a == m_b, et 0 sinon
+    if m_a != m_b:
+        return 0.0
+
+    if op == "Q20":
+        zz = e2_quadrature.z_moment(basis, nz_a, nz_b, 2, n_points)
+        z0 = e2_quadrature.z_moment(basis, nz_a, nz_b, 0, n_points)
+        r0 = e2_quadrature.r_moment(basis, m_a, n_a, n_b, 0, n_points)
+        r2 = e2_quadrature.r_moment(basis, m_a, n_a, n_b, 2, n_points)
+        return float(2.0 * np.pi * _Q20 * (2.0 * zz * r0 - z0 * r2))
+
+    p_z, s_r = _OP_POWERS[op]
+    return float(2.0 * np.pi
+                 * e2_quadrature.z_moment(basis, nz_a, nz_b, p_z, n_points)
+                 * e2_quadrature.r_moment(basis, m_a, n_a, n_b, s_r, n_points))
 
 
 def operator_matrix(basis: "nucleus.ds.Basis", op: str,

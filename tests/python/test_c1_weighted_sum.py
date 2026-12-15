@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """!
 @file test_c1_weighted_sum.py
-@author à compléter (responsable de la tâche C1)
+@author Mathéo Glessmer
 @brief Tests unitaires de python/jmmm/c1_weighted_sum.py : à faire passer pour la MR C1.
 @details Lancement depuis la racine du dépôt : python3 tests/python/test_c1_weighted_sum.py
          Retirer chaque self.skipTest(...) en écrivant le test.

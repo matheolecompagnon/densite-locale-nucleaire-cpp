@@ -4,7 +4,7 @@ Les slides sont dans `pres/index.html`. Elles ne gardent que des formules, des c
 
 Pour ouvrir : `pres/index.html` dans Firefox, flèches pour avancer, `p` pour le mode présentateur.
 
-Répartition selon qui a fait quoi (le nom entre parenthèses dans chaque titre indique qui parle) :
+Répartition selon qui a fait quoi (les titres des slides ne portent pas de nom, la répartition est donnée ici) :
 
 - M. Lecompagnon : slides 1, 2, 3, 6, 9, 16, 20 — sujet, tâches et planning (organisation), observables (III.1), tableau du sujet (VII.1), conclusion (7 slides, ~3 min 30)
 - M. Glessmer : slides 4, 13, 14, 15, 17, 18 — zoom intégration du diagramme, implémentation des méthodes (contrat, tests, choix), résultats E sur ces méthodes : convergence (VII.2), S = I (VII.3) (6 slides, ~3 min)
@@ -19,6 +19,27 @@ Dans les slides on ne parle pas de "C1, O3..." : les profs ne connaissent pas no
 | observables | orange | fonctions à intégrer, calcul des observables, numérotation des états, S = I |
 | études | violet | convergence, quadrature exacte, représentation HO |
 | visualisation | vert | densité 3D, visionneuse VTK, rendu ParaView |
+
+---
+
+## Unités et interprétation physique (référence pour l'oral)
+
+Rappel de la définition : `<X> = 2 pi ∫∫ X(r_perp, z) rho(r_perp, z) r_perp dr_perp dz`. Comme `rho` est en fm^-3 et `r_perp dr_perp dz` en fm^3, l'intégrale de `rho` seule est sans dimension, et `<X>` a les unités de `X`.
+
+| objet | unités | interprétation physique |
+|---|---|---|
+| `psi_a(r)` fonctions de base | fm^(-3/2) | normalisées : ∫\|psi\|² d³r = 1 |
+| `rho(r_perp, z)` densité locale | fm^-3 | nombre de neutrons par unité de volume au point (r_perp, z) |
+| `rho_ab` matrice densité | sans unité | nombres d'occupation ; Tr(rho) = N |
+| `<1>` | sans unité | nombre total de neutrons : N = 260 (= Tr(rho)) |
+| `<z>` | fm | somme des z des neutrons ; `<z>`/N = cote du centre de masse (≈ 0 : noyau centré) |
+| `<r_perp>` | fm | somme des distances à l'axe ; `<r_perp>`/N = 1118.1149/260 ≈ 4.30 fm = distance moyenne d'un neutron à l'axe z |
+| `<Q20>` | fm^2 | moment quadrupolaire de masse, Q20 = (1/4) sqrt(5/pi) (2 z² − r_perp²) ; `<Q20>`/N ≈ 630.78/260 ≈ 2.43 fm² par neutron ; > 0 = noyau allongé selon z (prolaté, "ballon de rugby"), < 0 = aplati |
+| `S_ab` | sans unité | recouvrement <psi_a \| psi_b> = delta_ab (base orthonormée) |
+| `b_perp`, `b_z` | fm | longueurs de l'oscillateur harmonique déformé : 1.936 et 2.830 fm |
+| boîte de la visu 3D | fm | x, y ∈ [−10, 10], z ∈ [−20, 20], grille 32 x 32 x 64 |
+
+Règle pratique à l'oral : `<1>`, `<z>`, `<r_perp>`, `<Q20>` sont des **sommes sur les 260 neutrons** (grandeurs extensives) ; diviser par 260 donne la moyenne par neutron.
 
 ---
 
@@ -72,7 +93,7 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 - Un seul fichier, `o1_nucleus`, importe le code C++ (c'est mon binding). Si le C++ change, on ne modifie qu'un endroit.
 - Les fichiers des observables et de S n'importent pas les méthodes d'intégration : on leur passe la méthode en paramètre (tirets). Les deux groupes ont donc pu être codés en même temps.
 - Même idée pour la visualisation : la visionneuse VTK et l'export ParaView reçoivent le tableau 3D déjà calculé.
-- Les quadratures de Gauss (`c3_quadrature`) ne sont importées que par les tests : la quadrature exacte utilise directement les noeuds et poids de NumPy.
+- `c3_quadrature` (somme pondérée `sum w_i g(x_i)` au-dessus de `c1`, noeuds/poids de Gauss lus dans `numpy.polynomial`) sert à la quadrature exacte `e2` et aux méthodes approchées ; seules les méthodes d'intégration reçoivent les noeuds en argument.
 - `aliases` contient les types partagés, importés par presque tous les fichiers (pas de flèche pour ne pas surcharger).
 
 ## 8. Le système étudié : noyau déformé, base HO (M. Helluy)
@@ -90,18 +111,19 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 - Première ligne : "Chaque fonction de base psi est le produit d'une partie en z (Hermite) et d'une partie en r (Laguerre). On est en coordonnées cylindriques : ça ajoute un facteur r_perp dans toutes les intégrales. Rien ne dépend de l'angle theta, donc l'intégrale sur theta donne 2 pi, ou 0 si les deux fonctions n'ont pas le même m."
 - Les formules : "Chaque grandeur devient une intégrale double en r et z." Ce sont les observables que j'ai définis (les noyaux de O2/O3).
 - Lire les points du bas : <1> nombre de particules, <z> centre, Q20 allongé ou aplati, S = I comme test.
+- Unités à dire à l'oral : rho en fm^-3, <1> sans unité (260 neutrons), <z> et <r_perp> en fm (sommes sur les 260 neutrons, /260 pour la moyenne par neutron), <Q20> en fm^2, S sans unité — tableau de référence « Unités et interprétation physique » en haut du script.
 
 ## 10. Théorie : méthodes d'intégration (M. Helluy)
 
 "Sur ordinateur on remplace l'intégrale par une somme : des valeurs de la fonction fois des poids. Le tableau donne les poids de chaque méthode et la vitesse à laquelle l'erreur diminue quand le pas h diminue : en h, en h^2 ou en h^4."
 
 - Gauss : "Les quadratures de Gauss choisissent elles-mêmes où placer les points. Avec n points, elles sont exactes pour tout polynôme de degré jusqu'à 2n - 1."
-- Le bas : "Après un changement de variable, nos fonctions de base sont exactement un polynôme fois une exponentielle. C'est le cadre de Gauss-Hermite en z et de Gauss-Laguerre en r. Donc S peut se calculer exactement."
+- Le bas : "Après un changement de variable, nos fonctions de base sont exactement un polynôme fois une exponentielle. C'est le cadre de Gauss-Hermite en z (x = z/b_z) et de Gauss-Laguerre en r_perp (eta = r_perp^2/b_perp^2, moments pairs s pair). Donc S peut se calculer exactement. Pour r_perp lui-même (s impair), voir slide 12."
 - Côté théorie (ce que j'ai fait) : les poids et l'ordre d'erreur de chaque méthode viennent de l'analyse du reste de Taylor ; côté implémentation (M. Glessmer, slide 13), chaque méthode n'est qu'une liste de poids passée à la même somme pondérée.
 
 ## 11. Théorie : quadrature exacte (poids x polynôme) (M. Helluy)
 
-"C'est le cœur de notre partie calcul. Après changement de variable, chaque intégrale 1D s'écrit poids exponentiel fois polynôme : en z avec x = z/b_z, le poids est e^{-x^2} et le reste est un produit de polynômes d'Hermite ; en r_perp avec eta = r_perp^2/b_perp^2, le poids est e^{-eta} et le reste est polynomial en eta."
+"C'est le cœur de notre partie calcul. Après changement de variable, chaque intégrale 1D s'écrit poids exponentiel fois polynôme : en z avec x = z/b_z, le poids est e^{-x^2} et le reste est un produit de polynômes d'Hermite ; en r_perp pour les moments pairs (s pair), avec eta = r_perp^2/b_perp^2, le poids est e^{-eta} ; le cas de r_perp lui-même (s impair) est la slide 12."
 
 - "Une quadrature de Gauss approche l'intégrale par une somme pondérée, et elle est exacte dès que le degré du polynôme est inférieur à 2n - 1."
 - "Ici le degré maximal en z vient de H_17 au carré : degré 34. Il faut donc au moins 18 points. À 20 points, tout est exact à la précision machine."
@@ -109,11 +131,10 @@ La formule du haut : rho est construite à partir de 374 fonctions de base, avec
 
 ## 12. Théorie : le cas r_perp (M. Helluy)
 
-"Un observable résiste : r_perp. En eta, l'opérateur r_perp apporte un facteur racine de eta, qui n'est pas un polynôme : Gauss-Laguerre n'est jamais exact, même avec beaucoup de points."
+"Pour r_perp, on change de variable : u = r_perp/b_perp. Le jacobien r dr devient b_perp^2 u du, et le noyau r_perp devient b_perp u : l'intégrande est un polynôme PAIR en u fois e^{-u^2} sur [0, +inf)."
 
-- "La solution : changer de variable. En u = r_perp/b_perp, le jacobien r dr devient u du, et le noyau r_perp devient u^2 : l'intégrande est un polynôme PAIR en u fois e^{-u^2} sur [0, +inf)."
-- "Comme il est pair, on replie l'intégrale sur R tout entier (facteur 1/2) : on retombe exactement dans le cadre de Gauss-Hermite, et le calcul devient exact. Degré maximal 28, donc exact dès 15 noeuds."
-- "Résultat : <r_perp> = 1118.1149 exact à 20 noeuds, contre 1118.05 avec la quadrature approchée. C'est ce choix de variable qui rend la quadrature exacte possible pour les quatre observables."
+- "Comme il est pair, on replie l'intégrale sur R tout entier (facteur 1/2) : on retombe exactement dans le cadre de Gauss-Hermite, et le calcul est exact. Degré maximal 28, donc exact dès 15 noeuds."
+- "Résultat : <r_perp> = 1118.1149 exact à 20 noeuds. C'est ce choix de variable qui rend la quadrature exacte possible pour les quatre observables."
 
 ## 13. Implémentation : un seul contrat (M. Glessmer)
 
@@ -148,18 +169,18 @@ Le code : "On a dû corriger une incohérence : les méthodes d'intégration pas
 
 - Ligne S : plus la méthode est d'ordre élevé, plus S est proche de l'identité. La quadrature exacte arrive à 2.7e-14, la précision de l'ordinateur. À 14 noeuds, H_14 s'annule sur tous les noeuds de Gauss donc S_aa = 0 pour n_z >= 14 : la quadrature approchée montre une erreur de 1, c'est le piège du "trop peu de noeuds".
 - Lignes observables : toutes les méthodes donnent les mêmes chiffres à 4 décimales (1118.11, ~0, 630.78). La quadrature exacte à 20 noeuds est exacte à la précision machine, y compris pour <r_perp> (slide 12).
-- Physique : 260 particules, noyau centré (<z> à peu près 0), une particule est en moyenne à 4.3 fm de l'axe, et Q20 positif veut dire que le noyau est allongé le long de z, comme un ballon de rugby — ce qu'on voit aussi sur la coupe 2D de la slide 8.
+- Physique : 260 particules, noyau centré (<z> à peu près 0), une particule est en moyenne à 4.3 fm de l'axe (<r_perp>/260 = 1118.1149/260), et Q20 positif veut dire que le noyau est allongé le long de z, comme un ballon de rugby (<Q20> en fm^2, ~2.43 fm^2 par neutron) — ce qu'on voit aussi sur la coupe 2D de la slide 8. Unités : voir le tableau en haut du script.
 
 ## 17. Résultats E : convergence (M. Glessmer)
 
 "On calcule la même grandeur avec des pas de plus en plus petits et on trace l'erreur. Les axes sont logarithmiques : une erreur en h^p devient une droite de pente p. Chaque courbe est une des méthodes que j'ai implémentées : les pentes mesurées confirment l'ordre théorique de chacune."
 
-- À gauche, <r_perp> : on retrouve les pentes de la théorie, 1, 2, 2 et 4.
+- À gauche, <r_perp> : pentes mesurées 1.10, 1.97, 1.99, 3.92 pour 1, 2, 2, 4 attendus (slide VII.2).
 - À droite, Q20 : le rectangle à gauche a une pente 2 et tombe pile sur les trapèzes. Ce n'est pas un bug. Son erreur en h dépend des valeurs de la fonction aux bords, et ici la fonction est presque nulle aux bords. Il ne reste que l'erreur en h^2.
 
 ## 18. Résultats E : S = I (M. Glessmer)
 
-"Chaque image est la matrice S - I, 374 x 374, obtenue avec les méthodes que j'ai implémentées (Simpson à gauche, Gauss à droite). Chaque point est une case. Sombre = proche de 0, jaune = plus grosse erreur."
+"L'image montre la matrice S - I, 374 x 374, en deux panneaux : Simpson 200 x 400 à gauche, Gauss 18 points à droite (les deux méthodes que j'ai implémentées, voir `pres/scripts/figures_ips_prod.py`). Chaque point est une case. Sombre = proche de 0, jaune = plus grosse erreur."
 
 Oui, la forme est normale, et elle s'explique :
 
@@ -201,15 +222,13 @@ Depuis la racine du dépôt :
 # diagrammes (tâches, zooms, architecture, planning)
 python3 pres/scripts/diagramme_taches.py
 # courbes de convergence
-PYTHONPATH=python tests/python/venv/bin/python -m jmmm.e1_convergence
-# coupe 2D de la densité (slide 8) : écrit images/density_naif_2D.png à la racine
-make generate
-mv images/density_naif_2D.png pres/images/density_naif_2D.png
-# S - I
-PYTHONPATH=python tests/python/venv/bin/python pres/scripts/figures_ips_prod.py
+PYTHONPATH=python .venv/bin/python -m jmmm.e1_convergence
+# coupe 2D de la densité (slide 8) : pres/images/density_naif_2D.png est suivi dans le dépôt
+# S - I (deux panneaux : Simpson, Gauss 18 points)
+PYTHONPATH=python .venv/bin/python pres/scripts/figures_ips_prod.py
 # captures VTK
-PYTHONPATH=python tests/python/venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive
+PYTHONPATH=python .venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive
 mv density_3d.png pres/images/v2_vtk.png
-PYTHONPATH=python tests/python/venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive --cut
+PYTHONPATH=python .venv/bin/python -m jmmm.v2_vtk_viewer --save --no-interactive --cut
 mv density_3d.png pres/images/v2_vtk_coupe.png
 ```
